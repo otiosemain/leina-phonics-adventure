@@ -11,7 +11,7 @@ Keep this whole folder together:
 
   index.html          the course (start here)
   parent-guide.html   notes for parents and carers
-  audio/              recorded voices and sounds (about 25 MB)
+  audio/              recorded voices and sounds (about 35 MB)
   README.txt          this file
 
 On a computer or Android tablet: open index.html in Chrome, Edge, Firefox
