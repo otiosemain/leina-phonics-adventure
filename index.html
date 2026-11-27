@@ -212,7 +212,7 @@ function stepSounds(l,el){
  const playSound=(s)=>{const arr=Array.isArray(s.ph)?s.ph:[s.ph];return phSeq(arr,Array.isArray(s.ph)?10:60)};
  el.querySelectorAll(".gbig").forEach(b=>b.onclick=()=>playSound(l.sounds[b.dataset.k]));
  el.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>sayWord(l.sounds[b.dataset.e].ex.toLowerCase()));
- el.querySelectorAll("[data-say]").forEach(b=>b.onclick=async()=>{const s=l.sounds[b.dataset.say];const my=stopAll();for(const k of (Array.isArray(s.ph)?s.ph:[s.ph])){await playFile(phUrl(k),null);await sleep(Array.isArray(s.ph)?10:80)}if(!Array.isArray(s.ph)&&{a:1,E:1,I:1,"0":1,V:1}[s.ph]){await sleep(380);if(my!==token)return;await playFile(phUrl(s.ph),null);await sleep(200)}await sleep(350);if(my!==token)return;await playFile(wUrl(s.ex.toLowerCase()),s.g+", as in "+s.ex)})}
+ el.querySelectorAll("[data-say]").forEach(b=>b.onclick=async()=>{const s=l.sounds[b.dataset.say];const my=stopAll();for(const k of (Array.isArray(s.ph)?s.ph:[s.ph])){await playFile(phUrl(k),null);await sleep(Array.isArray(s.ph)?10:80)}await sleep(350);if(my!==token)return;await playFile(wUrl(s.ex.toLowerCase()),s.g+", as in "+s.ex)})}
 /* --- step 2: blend --- */
 function blendWords(l){let w=l.blend.map(x=>String(x).toLowerCase()).filter(x=>LEX[x]);if(w.length<3){w=l.words.filter(x=>LEX[x]&&!LEX[x].syl).slice(0,5);if(!w.length)w=l.words.filter(x=>LEX[x]).slice(0,5)}return w}
 function stepBlend(l,el){const ws=blendWords(l);

@@ -5,27 +5,25 @@ human British-English word recordings by Judith Franck, published by
 Association Shtooka on Wikimedia Commons under the Creative Commons
 Attribution 3.0 licence (CC BY 3.0): https://creativecommons.org/licenses/by/3.0/
 
-For each clip, only the steady vowel (100-140 ms, chosen where the formants stay stable) was cut
-out of the word and lengthened at most 2x with pitch-synchronous overlap-add (PSOLA), which keeps
-pitch and vowel quality. Short fades were added and the loudness was matched. The result is
-therefore an adapted (derivative) work. No pitch glide or other effect was added.
+For each clip, only the steady vowel (60-90 ms) was cut out of the word and lengthened to
+about 0.55-0.6 s using pitch-synchronous overlap-add (PSOLA), with a small pitch glide,
+fades and loudness matching. The result is therefore an adapted (derivative) work.
 
-* p_a.mp3: a (æ) cut from the word "hat" (0.29-0.40 s of the recording)
-    Source: https://commons.wikimedia.org/wiki/File:En-uk-hat.ogg
+* p_a.mp3: a (æ) cut from the word "apple"
+    Source: https://upload.wikimedia.org/wikipedia/commons/c/c8/En-uk-apple.ogg
     Author: Association Shtooka, Judith Franck   Licence: CC BY 3.0 us
-* p_-e.mp3: e (ɛ) cut from the word "less" (0.33-0.43 s of the recording)
-    Source: https://commons.wikimedia.org/wiki/File:En-uk-less.ogg
+* p_-e.mp3: e (ɛ) cut from the word "less"
+    Source: https://upload.wikimedia.org/wikipedia/commons/2/2e/En-uk-less.ogg
     Author: Association Shtooka, Judith Franck   Licence: CC BY 3.0 us
-* p_-i.mp3 (also the -ing, -ed, -es sounds): i (ɪ) cut from the word "fish" (0.32-0.44 s of the recording)
-    Source: https://commons.wikimedia.org/wiki/File:En-uk-fish.ogg
+* p_-i.mp3 (and the -ing, -ed, -es sounds): i (ɪ) cut from the word "it"
+    Source: https://upload.wikimedia.org/wikipedia/commons/4/43/En-uk-it.ogg
     Author: Association Shtooka, Judith Franck   Licence: CC BY 3.0 us
-* p_0.mp3: o (ɒ) cut from the word "God" (0.34-0.48 s of the recording)
-    Source: https://commons.wikimedia.org/wiki/File:En-uk-God.ogg
+* p_0.mp3: o (ɒ) cut from the word "hot"
+    Source: https://upload.wikimedia.org/wikipedia/commons/d/d5/En-uk-hot.ogg
     Author: Association Shtooka, Judith Franck   Licence: CC BY 3.0 us
-* p_-v.mp3: u (ʌ) cut from the word "love" (0.43-0.53 s of the recording)
-    Source: https://commons.wikimedia.org/wiki/File:En-uk-love.ogg
+* p_-v.mp3: u (ʌ) cut from the word "love"
+    Source: https://upload.wikimedia.org/wikipedia/commons/9/9c/En-uk-love.ogg
     Author: Association Shtooka, Judith Franck   Licence: CC BY 3.0 us
 
 Everything else (all other single sounds, words, sentences and stories) is generated
-by the Piper neural text-to-speech voice en_GB-cori-medium (Piper project: https://github.com/rhasspy/piper)
-and is not a human recording.
+by the Piper neural text-to-speech voice en_GB-cori-medium (Piper project: https://github.com/rhasspy/piper) and is not a human recording.
