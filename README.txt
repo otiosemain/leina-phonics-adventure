@@ -13,6 +13,7 @@ Keep this whole folder together:
   parent-guide.html   notes for parents and carers
   audio/              recorded voices and sounds (about 35 MB)
   README.txt          this file
+  CREDITS.txt         credits for the human vowel recordings (CC BY 3.0)
 
 On a computer or Android tablet: open index.html in Chrome, Edge, Firefox
 or Safari. It works fully offline.
