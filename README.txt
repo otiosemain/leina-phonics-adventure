@@ -1,0 +1,51 @@
+Leina's Phonics Adventure
+=========================
+
+A self-contained English phonics course for Leina (Std 1, going into Std 2
+at SJKC Yuk Chai). Open it on a tablet, phone or computer. No internet is
+needed once the files are on the device.
+
+HOW TO OPEN
+-----------
+Keep this whole folder together:
+
+  index.html          the course (start here)
+  parent-guide.html   notes for parents and carers
+  audio/              recorded voices and sounds (about 25 MB)
+  README.txt          this file
+
+On a computer or Android tablet: open index.html in Chrome, Edge, Firefox
+or Safari. It works fully offline.
+
+On iPhone or iPad: iOS often blocks sound and files opened from the Files
+app. The reliable way is to put this folder on any free static host
+(for example Netlify Drop, or a new GitHub Pages repo — do not overwrite
+an existing Leina phonics repo) and open the link in Safari, then
+Share → Add to Home Screen.
+
+WHAT IS IN THE COURSE
+---------------------
+68 short lessons in 7 stages, from first letter sounds (s a t p i n…)
+up to longer words and a final story. Each lesson has:
+
+  Sounds    big letter cards to tap
+  Blend     sound buttons, then the whole word
+  Words     a word list
+  Sentences decodable sentences
+  Story     a short comic-style story
+  Tricky    sight words for that stage (when there are some)
+  Quest     a short self-check game (stars are saved)
+
+Use it for about 10–15 minutes a day. Please read parent-guide.html
+before you start: it covers pure sounds (say "mmm", not "muh"), blending
+tips, a weekly schedule up to Std 2 (school starts Mon 4 Jan 2027), and
+tips for a Chinese-medium school child.
+
+PROGRESS
+--------
+Stars are saved in the browser on that device only. A different phone
+or browser starts from zero. In Settings (the gear icon) a parent can
+skip a stage or reset progress.
+
+The recorded British-English voice is a guide, not a teacher. Always
+say the pure letter sounds out loud together first.

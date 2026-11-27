@@ -1,0 +1,199 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Parent guide – Leina's Phonics Adventure</title><style>:root{--bg:#fff7e6;--ink:#2b2d42;--c0:#e03131;--c1:#1971c2;--c2:#2f9e44;--c3:#e67700;--card:#ffffff;--soft:#fff0c9;--accent:#ff6b6b;--radius:24px;--fs:1}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:calc(18px * var(--fs))}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Andika","Lexend","Atkinson Hyperlegible","Comic Neue","Comic Sans MS","Chalkboard SE","Trebuchet MS",Verdana,system-ui,sans-serif;line-height:1.5;letter-spacing:.02em;min-height:100vh}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer}
+a{color:#1971c2}
+.wrap{max-width:980px;margin:0 auto;padding:12px 14px 120px}
+.top{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#fff;border-bottom:4px solid var(--sc,#ffd43b);position:sticky;top:0;z-index:20}
+.top h1{font-size:1.15rem;margin:0;flex:1;line-height:1.2}
+.pill{background:var(--soft);border-radius:999px;padding:6px 14px;font-weight:700;white-space:nowrap}
+.ibtn{min-width:56px;min-height:56px;border-radius:18px;border:3px solid #ffe08a;background:#fff;font-size:1.4rem;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit}
+.ibtn:active,.btn:active{transform:scale(.96)}
+.btn{min-height:60px;padding:10px 26px;border-radius:22px;border:none;background:var(--accent);color:#fff;font-weight:800;font-size:1.15rem;box-shadow:0 5px 0 rgba(0,0,0,.18);display:inline-flex;align-items:center;gap:8px;justify-content:center;text-decoration:none}
+.btn.alt{background:#4dabf7}.btn.good{background:#2f9e44}.btn.ghost{background:#fff;color:var(--ink);border:3px solid #ffe08a;box-shadow:none}
+.btn[disabled]{opacity:.4;cursor:default}
+.hero{background:linear-gradient(135deg,#ffd43b,#ff8787);border-radius:var(--radius);padding:22px;color:#3a2a00;display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.hero .big{font-size:3.2rem}
+.hero h2{margin:0 0 4px;font-size:1.6rem}
+.bar{height:20px;background:rgba(255,255,255,.7);border-radius:999px;overflow:hidden;min-width:200px;flex:1}
+.bar>i{display:block;height:100%;background:#2f9e44;border-radius:999px;transition:width .5s}
+.stage{background:#fff;border-radius:var(--radius);margin:18px 0;overflow:hidden;box-shadow:0 4px 0 rgba(0,0,0,.08)}
+.stage>header{background:var(--sc);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px}
+.stage>header .em{font-size:2.2rem}.stage>header h3{margin:0;font-size:1.3rem}.stage>header p{margin:0;font-size:.85rem;opacity:.95}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:14px}
+.lt{border:3px solid var(--sc);border-radius:20px;background:#fff;min-height:96px;padding:8px 10px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.lt .n{font-size:.8rem;opacity:.7;font-weight:700}.lt .t{font-weight:800;font-size:1.02rem;line-height:1.2}
+.lt .st{font-size:.95rem;letter-spacing:.1em}
+.lt.done{background:#ebfbee}.lt.next{outline:5px solid #ffd43b;animation:pulse 1.6s infinite}
+.lt.rev .t:before{content:"🏁 "}
+.lt .ck{position:absolute;right:8px;top:6px;font-size:1.2rem}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(255,212,59,.65)}}
+.steps{display:flex;gap:6px;overflow-x:auto;padding:10px 4px;scrollbar-width:none}
+.step{flex:1;min-width:64px;border:3px solid #ffe08a;border-radius:18px;background:#fff;padding:6px 4px;text-align:center;font-size:.72rem;font-weight:700;min-height:62px}
+.step .e{display:block;font-size:1.5rem}
+.step.on{background:var(--sc);color:#fff;border-color:var(--sc)}.step.seen{background:var(--soft)}
+.panel{background:#fff;border-radius:var(--radius);padding:18px;margin:10px 0;box-shadow:0 4px 0 rgba(0,0,0,.08)}
+.panel h2{margin:.2em 0 .4em;font-size:1.3rem}
+.hint{background:#e7f5ff;border-left:8px solid #4dabf7;border-radius:14px;padding:10px 14px;font-size:.88rem;margin:10px 0}
+.tip{background:#fff3bf;border-left:8px solid #fcc419}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.scard{border:4px solid var(--sc);border-radius:26px;padding:14px;text-align:center;background:#fff}
+.gbig{font-size:5.6rem;font-weight:800;line-height:1.05;border:none;background:var(--soft);border-radius:22px;width:100%;min-height:130px;padding:6px}
+.gbig:active{background:#ffe08a}
+.exw{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;font-size:1.6rem;font-weight:700}
+.exw .em{font-size:3rem;border:none;background:none}
+.c0{color:var(--c0)}.c1{color:var(--c1)}.c2{color:var(--c2)}.c3{color:var(--c3)}
+.sg{margin-left:.14em}
+.word{font-weight:800;letter-spacing:.04em}
+.bigword{font-size:4.2rem;line-height:1.15;text-align:center;font-weight:800}
+.hi{background:#ffec99;border-radius:10px;box-shadow:0 0 0 4px #ffec99}
+.bw{border:3px solid #ffe08a;border-radius:24px;padding:12px;background:#fff;margin:12px 0;text-align:center}
+.ub{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0 12px}
+.u{min-width:72px;min-height:72px;border-radius:22px;border:4px solid currentColor;background:#fff;font-size:2rem;font-weight:800;padding:4px 14px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center}
+.u small{font-size:.7rem;opacity:.7}
+.u.on{background:#ffec99}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.chip{border:4px solid #ffe08a;border-radius:22px;background:#fff;font-size:2.1rem;font-weight:800;padding:10px 20px;min-height:72px}
+.chip.trk{border-style:dashed;border-color:#f08c00}
+.chip.on{background:#ffec99}
+.sent{display:flex;gap:10px;align-items:flex-start;margin:12px 0;padding:12px;border-radius:20px;background:#fff9db;border:3px solid #ffe066}
+.sent .tx{font-size:1.75rem;font-weight:700;line-height:1.7;flex:1}
+.w{border-radius:8px;padding:0 3px;cursor:pointer}.w:active,.w.on{background:#ffec99}
+.w.trk{border-bottom:3px dotted #f08c00}
+.play{min-width:64px;min-height:64px;border-radius:50%;border:none;background:#4dabf7;color:#fff;font-size:1.7rem;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.comic{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.pan{border:5px solid #343a40;border-radius:14px;background:#fff;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
+.pan .sc{font-size:3.6rem;text-align:center;padding:18px 6px;background:var(--pb,#d0ebff);min-height:110px}
+.pan .cap{padding:10px 12px;font-size:1.35rem;font-weight:700;border-top:4px solid #343a40;background:#fff;flex:1}
+.pan.on{outline:6px solid #ffd43b}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:16px 0}
+.ch{min-height:88px;border-radius:24px;border:4px solid #ffe08a;background:#fff;font-size:2.3rem;font-weight:800;padding:8px}
+.ch.ok{background:#b2f2bb;border-color:#2f9e44}.ch.bad{background:#ffc9c9;border-color:#e03131;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.q{text-align:center}.q .prompt{font-size:1.25rem;font-weight:700}.q .emo{font-size:6rem;line-height:1.1}
+.qb{height:16px;border-radius:99px;background:#e9ecef;overflow:hidden}.qb i{display:block;height:100%;background:#fab005;transition:width .3s}
+.stars{font-size:3.4rem;letter-spacing:.1em}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:4px solid var(--sc,#ffd43b);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:12px;justify-content:space-between;z-index:30}
+.nav .btn{flex:1;max-width:260px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:110px;background:#343a40;color:#fff;padding:12px 20px;border-radius:16px;z-index:60;font-size:.95rem;max-width:90vw;text-align:center}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;display:flex;align-items:center;justify-content:center;padding:14px}
+.modal>div{background:#fff;border-radius:26px;padding:20px;max-width:560px;width:100%;max-height:90vh;overflow:auto}
+.modal h3{margin-top:0}.set{margin:14px 0}.set label{font-weight:700;display:block;margin-bottom:6px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.seg button{flex:1;min-height:52px;border-radius:16px;border:3px solid #ffe08a;background:#fff;font-weight:700;padding:4px 10px}.seg button.on{background:#ffd43b}
+.confetti{font-size:2.5rem;text-align:center;animation:pop .6s}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+.small{font-size:.8rem;opacity:.75}
+.tcard{border:4px dashed #f08c00;border-radius:26px;background:#fff;padding:16px;text-align:center;margin:12px 0}
+.tcard .tw{font-size:4rem;font-weight:800;border:none;background:none}
+footer.note{font-size:.8rem;opacity:.7;text-align:center;margin:30px 10px}
+/* parent guide */
+.pg{max-width:860px;margin:0 auto;padding:16px 16px 60px;font-size:1rem}
+.pg h1{font-size:2rem}.pg h2{margin-top:1.8em;border-bottom:4px solid #ffd43b;padding-bottom:4px}
+.pg table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.92rem}.pg th,.pg td{border:2px solid #ffe08a;padding:8px;text-align:left;vertical-align:top}.pg th{background:#fff3bf}
+.pg .box{background:#fff;border-radius:20px;padding:14px 18px;margin:14px 0;box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.pg .warn{background:#fff3bf;border-left:8px solid #fcc419}.pg .ok{background:#ebfbee;border-left:8px solid #2f9e44}
+@media print{.top,.nav,.noprint{display:none}body{background:#fff}}
+@media (max-width:520px){.bigword{font-size:3.2rem}.gbig{font-size:4.6rem}.sent .tx{font-size:1.45rem}.u{min-width:62px;min-height:66px;font-size:1.7rem}}
+</style></head><body>
+<div class="top"><a class="ibtn" href="index.html" aria-label="Back to the lessons">🏠</a><h1>Parent guide</h1><button class="ibtn noprint" onclick="window.print()" aria-label="Print">🖨️</button></div>
+<div class="pg">
+<h1>👨‍👩‍👧 Parent guide for Leina's Phonics Adventure</h1>
+<p>This is a complete step-by-step <b>synthetic phonics</b> course: letter sounds → blending → digraphs → blends → split digraphs ("magic e") → vowel teams → longer words. There are <b>68 lessons in 7 stages</b>. Everything works offline and Leina's stars are saved in the browser on the device she uses.</p>
+<div class="box ok"><b>The promise:</b> 10–15 minutes a day, every day, beats one long weekend session. Stop while she is still happy.</div>
+
+<h2>1. The course at a glance</h2>
+<table><tr><th>Stage</th><th>Lessons</th><th>What she learns</th></tr><tr><td>🦁 <b>Stage 1: Sound Safari</b></td><td>1–12 (12)</td><td>Learn the letter sounds and read your very first words.</td></tr><tr><td>🏆 <b>Stage 2: CVC Champions</b></td><td>13–19 (7)</td><td>Short vowels in short words: c-a-t, s-i-t, h-o-t, c-u-p, p-e-n.</td></tr><tr><td>🤝 <b>Stage 3: Digraph Friends</b></td><td>20–29 (10)</td><td>Two letters, ONE sound: sh, ch, th, ng, qu.</td></tr><tr><td>🧱 <b>Stage 4: Blend Builders</b></td><td>30–39 (10)</td><td>Two consonants side by side: st-op, fl-ag, ha-nd, la-mp. Say each sound, then glue them.</td></tr><tr><td>🪄 <b>Stage 5: Magic E</b></td><td>40–45 (6)</td><td>The silent e at the end is MAGIC! It makes the vowel say its name: cap → cape.</td></tr><tr><td>🚀 <b>Stage 6: Vowel Teams</b></td><td>46–59 (14)</td><td>Two letters work as a team to make ONE vowel sound: rain, tree, boat, moon.</td></tr><tr><td>🌟 <b>Stage 7: Reading Rocket</b></td><td>60–68 (9)</td><td>Longer words, word endings and tricky spellings. You are a reader now!</td></tr></table>
+<p>The last lesson of every stage is a <b>Check-up</b>. If she gets 3 stars first try, she is ready to move on. If she gets 1 star, repeat the stage's lessons she found hardest.</p>
+
+<h2>2. A 10–15 minute lesson routine</h2>
+<p>Every lesson follows the same steps, shown along the top of the screen. Sit beside her, <b>you</b> say the sounds first, then she copies.</p>
+<table><tr><th>Step</th><th>Time</th><th>What to do</th></tr>
+<tr><td>👂 <b>Sounds</b></td><td>2 min</td><td>Tap each big letter. <b>Say the sound yourself</b> (don't rely on the computer). She copies you with her mouth, looks in a mirror if she can. Tap the picture to hear the word.</td></tr>
+<tr><td>🧩 <b>Blend</b></td><td>3 min</td><td>Tap each coloured button and say its sound, then press <b>▶ Blend</b> and slide the sounds together. She says the whole word.</td></tr>
+<tr><td>📚 <b>Words</b></td><td>2 min</td><td>She reads the words first by herself. Tap a word only to check.</td></tr>
+<tr><td>💬 <b>Sentences</b></td><td>2–3 min</td><td>She reads each sentence out loud. Tap a word she gets stuck on. Dotted words are <i>tricky words</i> (sight words).</td></tr>
+<tr><td>📖 <b>Story</b></td><td>2 min</td><td>Read the comic-style story, panel by panel. Then she reads it again. (Second read = fluency!)</td></tr>
+<tr><td>⭐ <b>Tricky words</b></td><td>1 min</td><td>Look – Say – Cover – Write – Check. Trace the word in the air or on a sand tray.</td></tr>
+<tr><td>🎯 <b>Quest</b></td><td>2 min</td><td>Eight quick questions. 2 stars or more = lesson done. 1 star = repeat another day, no pressure.</td></tr></table>
+<div class="box warn"><b>Golden rules:</b> praise effort, not speed. Never say "no" – say "Let's try that one again together." Cover the picture if she is guessing from it. If she is tired, stop.</div>
+
+<h2>3. Teaching pure sounds (very important!)</h2>
+<p>Say each sound as short and clean as you can. Adding "uh" makes blending much harder (<i>"cuh-a-tuh"</i> doesn't blend into "cat").</p>
+<table><tr><th>Letter</th><th>Say</th><th>Not</th><th>How</th></tr>
+<tr><td>s</td><td>sss</td><td>suh</td><td>Teeth together, hiss like a snake. Can be held.</td></tr>
+<tr><td>m, n</td><td>mmm, nnn</td><td>muh, nuh</td><td>Hum. Lips closed (m), tongue up (n). Can be held.</td></tr>
+<tr><td>f, l, r, v, z</td><td>fff, lll, rrr, vvv, zzz</td><td>fuh, luh…</td><td>Continuous sounds, hold them for a second.</td></tr>
+<tr><td>t, p, k (c, ck)</td><td>t, p, k</td><td>tuh, puh, kuh</td><td>Tiny puffs of air, voice OFF. Keep them very short.</td></tr>
+<tr><td>b, d, g, j</td><td>b, d, g, j</td><td>buh, duh, guh</td><td>As short as possible. You can't hold these. A quiet "b" not "buh".</td></tr>
+<tr><td>h</td><td>h</td><td>huh</td><td>A puff of air, like fogging a mirror.</td></tr>
+<tr><td>sh</td><td>shhh</td><td>"S-H"</td><td>Finger on lips: "be quiet". One sound, can be held.</td></tr>
+<tr><td>ch</td><td>ch</td><td>"C-H"</td><td>Like a train: ch-ch-ch.</td></tr>
+<tr><td>th (thin)</td><td>ththth</td><td>f / s</td><td>Tongue between teeth, blow air. No buzz. Hand on throat: nothing.</td></tr>
+<tr><td>th (this)</td><td>th-th-th (voiced)</td><td>d / z</td><td>Tongue between teeth and BUZZ. Hand on throat: it buzzes.</td></tr>
+<tr><td>ng</td><td>ng</td><td>n + g</td><td>Back of the tongue up. One nasal sound: s-i-ng.</td></tr>
+<tr><td>qu</td><td>kw</td><td>"cue"</td><td>Two sounds glued together: k + w.</td></tr>
+<tr><td>x</td><td>ks</td><td>"ex"</td><td>k + s: b-o-ks.</td></tr></table>
+<p><b>Vowels:</b> a (cat), e (egg), i (insect), o (octopus), u (umbrella) are the <i>short</i> sounds. These are not the letter names!</p>
+
+<h2>4. Blending tips</h2>
+<ul>
+<li><b>Sound-talk first:</b> you say <i>c – a – t</i>, she says "cat". This trains the ear before the eye.</li>
+<li><b>Tap and slide:</b> tap each sound on the screen (or tap under the letters on a printed page), then slide your finger left to right while saying it faster: <i>c-a-t → cat</i>.</li>
+<li>Blend <b>continuous sounds</b> first (s, m, f, l, n, r…). Words like <i>sun, mum, fan</i> are easier than <i>cat, pig</i>.</li>
+<li><b>Left to right, every time.</b> Colour helps: every new colour = new sound. Letters of the same colour = ONE sound (sh, ee, a–e).</li>
+<li><b>Don't guess from the first letter or the picture.</b> Cover the emoji if needed. If she guesses, say "Let's sound it out."</li>
+<li>For longer words: break into chunks (syllables) – the colour changes at each chunk. Clap the beats: rab-bit.</li>
+<li><b>Re-read.</b> Reading the same sentence or story twice makes the second read smooth. That is how fluency is built.</li>
+<li><b>Multi-sensory:</b> write the letters in a sand/rice tray, build words with magnetic letters, trace colours with her finger. This helps a lot for children with dyslexia-type difficulties.</li>
+</ul>
+<div class="box"><b>About dyslexia:</b> this course uses the approach recommended for dyslexia (systematic, small steps, lots of repetition, multisensory). It is <b>not</b> a diagnosis or a replacement for a specialist. If progress is very slow after a couple of months, ask her class teacher for school support, or an educational psychologist / the Dyslexia Association of Malaysia.</div>
+
+<h2>5. Suggested schedule up to Std 2 (Mon 4 Jan 2027)</h2>
+<p>School is on <b>Mon 4 Jan 2027</b> (KPM calendar). Today she has about 5 weeks. Leina found "sh/ch" hard, so the plan quickly refreshes the early lessons and then <b>spends the most time on digraphs</b>.</p>
+<table><tr><th>When</th><th>Lessons</th><th>Plan</th></tr><tr><td><b>Week 1</b><br><span class='small'>Mon 30 Nov – Sun 6 Dec</span></td><td>Stage 1 quick pass (lessons 1–12)</td><td>Two short lessons a day on Mon–Fri (1–2, 3–4, 5–6, 7–8, 9–10), then 11 on Sat and the Check-up (12) on Sun. She has met most of these letters, so aim for 3 stars first time and move on quickly. If she is flying, use ⚙️ → "skip ahead".</td></tr><tr><td><b>Week 2</b><br><span class='small'>Mon 7 – Sun 13 Dec</span></td><td>Stage 2: CVC Champions (lessons 13–19)</td><td>One lesson a day (13–17), lesson 18 on Sat, the Check-up (19) on Sun. Focus on blending, not guessing.</td></tr><tr><td><b>Week 3</b><br><span class='small'>Mon 14 – Sun 20 Dec</span></td><td>Stage 3, part 1: sh and ch (lessons 20–23)</td><td>SLOW WEEK. One lesson a day Mon–Thu. Friday: redo the hardest one. Weekend: re-read the stories aloud for fun. This is where Leina found things hard, so spend the time here.</td></tr><tr><td><b>Week 4</b><br><span class='small'>Mon 21 – Sun 27 Dec</span></td><td>Stage 3, part 2: th, ng, qu, wh (lessons 24–29)</td><td>Lessons 24–27 Mon–Thu, Digraph Mix (28) Fri, Digraph Check-up (29) on the weekend. Repeat any lesson that got 1 star.</td></tr><tr><td><b>Week 5</b><br><span class='small'>Mon 28 Dec – Sun 3 Jan</span></td><td>Stage 4 begins: blends (lessons 30–34)</td><td>One lesson a day (30–34). On the weekend replay her favourite stories. Starting Std 2 on Mon 4 Jan 2027.</td></tr><tr><td><b>Jan 2027 (Std 2 Term 1)</b><br><span class='small'>from Mon 4 Jan</span></td><td>Finish Stage 4 (35–39), start Stage 5 (40–45)</td><td>Keep it to 10 minutes on school days, 3–4 lessons a week. Term 1 holiday is 6–14 Mar 2027 (check Yuk Chai's calendar).</td></tr><tr><td><b>Feb – Apr 2027</b><br><span class='small'></span></td><td>Stage 6: Vowel Teams (46–59)</td><td>About 2 lessons a week, plus re-reading earlier stories. Slow and steady wins.</td></tr><tr><td><b>Apr – Jun 2027</b><br><span class='small'></span></td><td>Stage 7: Reading Rocket (60–68)</td><td>Longer words, endings, tricky spellings. Pair with real picture books from the library.</td></tr></table>
+<div class="box ok"><b>Weekly shape:</b> Mon–Fri one lesson (10–15 min) · Sat: replay a favourite story or play the Quest for fun · Sun: rest, or read a picture book together.</div>
+<p><b>Reading beyond the screen:</b> read to her every night in English; point under the words occasionally. Pick up decodable readers or library books that match the stage she's at.</p>
+
+<h2>6. Tips for a Chinese-medium school child</h2>
+<ul>
+<li><b>She already blends!</b> In Pinyin she reads <i>b + a → ba</i>. Tell her: "English is the same, just with more sounds: c + a + t."</li>
+<li><b>Careful with vowel letters:</b> Pinyin <i>a</i> = "ah", <i>e</i> = "uh", <i>i</i> = "ee", <i>u</i> = "oo", which are NOT the English short vowels. Give the English sounds with the picture word (a–ant, e–egg, i–insect, o–octopus, u–umbrella).</li>
+<li><b>Letters that differ from Pinyin:</b> c (cat = k, not "ts"), q (qu = kw), x (ks), z (buzz), j (jam), y, and w. Practise them from the Sounds step.</li>
+<li><b>th:</b> Mandarin and Cantonese have no "th". Learners often say s / f / d / z. Show the tongue between the teeth in a mirror. Practise <i>think / thin / this / that</i>.</li>
+<li><b>v / w:</b> Learners may say "w" for "v" (wet/vet) or the other way round. For v bite the bottom lip; for w round the lips with no teeth. The J-V-W lesson has pairs to practise.</li>
+<li><b>r / l:</b> Practise <i>red / led, right / light</i> in a mirror: l = tongue tip up, r = tongue pulled back and lips round.</li>
+<li><b>Final consonants:</b> Mandarin words rarely end in t, d, k, p. Children may say "ca" for <i>cat</i>, "ba" for <i>bag</i>. Exaggerate the last sound gently: "cat-t". (If you speak Cantonese or Hokkien at home: use the final -p, -t, -k sounds in those languages as a bridge!)</li>
+<li><b>Consonant clusters</b> (st, bl, tr, str): Mandarin has none, so children insert a vowel ("sitop" for <i>stop</i>). Say the blend together first (<i>st-st-stop</i>), then add the vowel.</li>
+<li><b>Short vs long vowels:</b> ship / sheep, bit / beat, full / fool. Use minimal pairs, show the lip shape: short = relaxed, long = tight smile or round lips.</li>
+<li><b>Plurals and -ed endings:</b> they are often dropped in speech. Notice the final sound when reading (dogs, jumped).</li>
+<li><b>Bahasa Malaysia:</b> BM letters are very regular and she is learning to read syllables (ba-ha-sa). The same "chunk it" strategy works in English. But note the vowel sounds differ (BM <i>e</i>, <i>a</i>, <i>i</i>), so keep English and BM routines in separate sessions.</li>
+<li><b>Encourage speaking.</b> Understanding the word matters. For each new word, ask "What is it?" and say it in Chinese/Malay too. Meaning + sound + letters = stronger memory.</li>
+</ul>
+
+<h2>7. About the computer voice – please read</h2>
+<div class="box warn">
+<ul><li>The words and sentences are spoken by a <b>recorded British-English text-to-speech voice</b>. It is clear but not a human, and it is generally accurate – but occasionally a word may sound a little odd. If something sounds wrong, tell her "that one sounded funny, listen to me."</li>
+<li>The <b>single letter sounds</b> (the Sounds step and sound buttons) are generated by a speech synthesiser and are <b>robotic and only approximate</b> – especially short sounds like b, d, g, and the stretched sounds like sss. <b>Always say the sound yourself first.</b> The clips are there as a back-up and for independent practice.</li>
+<li>If the recorded files can't be loaded, the app falls back to the browser's built-in voice. For single sounds, it speaks an example like <i>"s, as in sun"</i> so as not to mislead. This is less accurate: choose the best English (UK) voice in your device's accessibility settings.</li>
+<li>Speech is slower by default, which is good for a second-language learner. Change it in ⚙️ Settings.</li></ul></div>
+
+<h2>8. Using it on a tablet, phone or computer</h2>
+<ul>
+<li>Keep the <b>whole folder</b> together: <code>index.html</code>, <code>parent-guide.html</code> and the <code>audio</code> folder (about 25 MB). Open <code>index.html</code> in Chrome, Edge, Firefox or Safari on a computer or Android tablet. It works fully offline.</li>
+<li><b>iPad/iPhone:</b> iOS often blocks local files in the Files app. The easiest way is to put the folder on any free static host (for example Netlify Drop, or a <b>new</b> GitHub Pages repo) and open the link in Safari, then <i>Share → Add to Home Screen</i>. Don't overwrite your existing repository – use a separate folder or repo.</li>
+<li>Stars and progress are saved in the browser (localStorage) on <b>that device and browser</b>. Using a different device starts from zero. Use ⚙️ → "skip ahead" to mark stages as done.</li>
+<li>Settings (⚙️): speaking speed (slow/normal), letter colours, text size, voice, skip stages, reset progress.</li>
+<li><b>Colours:</b> each sound (grapheme) gets a colour that always differs from its neighbour: red, blue, green, orange. For longer words, colour changes at each syllable. Turn colours off when she is ready to read plain black text.</li>
+</ul>
+
+<h2>9. Quick answers</h2>
+<ul>
+<li><b>She gets 1 star:</b> normal! Go back to Blend and Words, say the sounds together, try the Quest next day.</li>
+<li><b>She's flying through:</b> skip to the Check-up at the end of the stage. If she gets 3 stars, mark the stage done in ⚙️.</li>
+<li><b>She confuses b/d, p/q, was/saw:</b> very common. Use the "bed" trick (hands make a b and a d), keep the colours, and slow down.</li>
+<li><b>She hates it:</b> shorten to 5 minutes, let her choose the lesson from the map, use the stories and the comic panels, and celebrate often 🎉.</li>
+</ul>
+<p class="small">All pictures are emoji so the course works offline. Characters (Pip, Chen, Beth, Stan…) are made-up. Have fun!</p>
+</div></body></html>
