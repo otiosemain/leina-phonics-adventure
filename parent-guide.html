@@ -96,6 +96,50 @@ footer.note{font-size:.8rem;opacity:.7;text-align:center;margin:30px 10px}
 .pg .warn{background:#fff3bf;border-left:8px solid #fcc419}.pg .ok{background:#ebfbee;border-left:8px solid #2f9e44}
 @media print{.top,.nav,.noprint{display:none}body{background:#fff}}
 @media (max-width:520px){.bigword{font-size:3.2rem}.gbig{font-size:4.6rem}.sent .tx{font-size:1.45rem}.u{min-width:62px;min-height:66px;font-size:1.7rem}}
+
+/* ===== v5: pointer mode, charts, digraph garden ===== */
+.cn{color:var(--ink)}
+.ptog{flex-direction:column;gap:0;min-width:64px;line-height:1}.ptog small{font-size:.62rem;font-weight:800;margin-top:2px}
+.ptog.on{background:#1b2a49;border-color:#1b2a49;color:#fff}
+.cbtn{font-size:1.5rem}
+.shelf{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:12px 0 4px}
+.shelf b{font-size:1.05rem}.shelf .btn{min-height:52px;font-size:1rem;padding:8px 18px}
+.lt.chart{background:#fff8db;text-decoration:none;color:inherit;border-style:dashed}
+/* the pointer: calm, big, high contrast */
+.ptr-on .bigword{padding-bottom:.5em}
+.ptr-on .chip{padding-bottom:34px}
+.ptb{position:absolute;height:10px;background:#1b2a49;border-radius:6px;margin-top:3px;pointer-events:none;z-index:2;transition:width .08s linear}
+.ptm{position:absolute;width:0;height:0;margin-left:-15px;border-left:15px solid transparent;border-right:15px solid transparent;border-bottom:22px solid #1b2a49;pointer-events:none;z-index:3;margin-top:10px;transition:left .06s linear}
+.pt{background:#fff3bf;border-radius:10px;box-shadow:0 0 0 4px #fff3bf,0 0 0 6px #1b2a49}
+.sent .tx .w.wp,.cap .w.wp,.w.wp{background:#fff3bf;border-radius:10px;box-shadow:0 0 0 4px #fff3bf,0 2px 0 5px #1b2a49}
+.chip .pic{font-size:1.6rem}
+/* chart pages */
+.gh{margin:22px 4px 6px;font-size:1.25rem}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.jump a{background:var(--soft);border:3px solid var(--sc);border-radius:14px;min-width:48px;min-height:44px;padding:6px 12px;font-weight:800;font-size:1.15rem;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.ccard{background:#fff;border:4px solid var(--sc);border-radius:26px;padding:14px 14px 12px;position:relative;scroll-margin-top:90px}
+.ccard.focus{outline:6px solid #ffd43b}
+.ccard .tick{position:absolute;right:10px;top:8px;font-size:1.3rem}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.chead .btn{min-height:56px;font-size:1rem;padding:8px 16px}
+.lr.bl{display:inline-flex;gap:0;font-size:4.4rem;font-weight:800;line-height:1.1;letter-spacing:0}
+.bcard .lr.bl{background:var(--soft);border:4px solid var(--sc);border-radius:24px;padding:0 .22em}
+.bcard .lr.bl span{padding:0 .02em}
+.brk{height:10px;margin:2px 28px 8px;border:4px solid var(--sc);border-top:none;border-radius:0 0 18px 18px;opacity:.9}
+.cw{margin-top:8px;gap:8px}.cw .chip{font-size:1.7rem;padding:6px 14px;min-height:64px}
+/* digraph slide-together animation */
+.dan{position:relative;display:flex;justify-content:center;min-width:160px;min-height:5.2rem}
+.dcard .lr.bl{gap:.8em;transition:gap .9s ease-in-out,opacity .45s ease;font-size:4.2rem}
+.dan.join .lr.bl{gap:0}
+.dan.one .lr.bl{opacity:0}
+.dan .mt{position:absolute;left:50%;top:0;transform:translateX(-50%) scale(.6);opacity:0;background:var(--sc);color:#1b2a49;border:4px solid #1b2a49;border-radius:22px;padding:0 .35em;font-size:4.2rem;line-height:1.1;font-weight:800;transition:opacity .45s ease,transform .45s ease;white-space:nowrap}
+.dan.one .mt{opacity:1;transform:translateX(-50%) scale(1)}
+.dan .mt b{font-weight:800}
+.onel{font-weight:800;color:#1b2a49;margin:6px 4px 0}
+.wsheet>div{max-width:640px}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}.lt.next{animation:none}}
+@media (max-width:520px){.lr.bl,.dan .mt,.dcard .lr.bl{font-size:3.4rem}.cgrid{grid-template-columns:1fr}}
 </style></head><body>
 <div class="top"><a class="ibtn" href="index.html" aria-label="Back to the lessons">🏠</a><h1>Parent guide</h1><button class="ibtn noprint" onclick="window.print()" aria-label="Print">🖨️</button></div>
 <div class="pg">
@@ -150,6 +194,16 @@ footer.note{font-size:.8rem;opacity:.7;text-align:center;margin:30px 10px}
 </ul>
 <div class="box"><b>About dyslexia:</b> this course uses the approach recommended for dyslexia (systematic, small steps, lots of repetition, multisensory). It is <b>not</b> a diagnosis or a replacement for a specialist. If progress is very slow after a couple of months, ask her class teacher for school support, or an educational psychologist / the Dyslexia Association of Malaysia.</div>
 
+<h2>4b. Charts and the "Follow the pointer" mode</h2>
+<p>Three chart pages sit between the stages (open them from the map, from the 📚 Charts row under the hello box, or from the small chart button in a lesson's top bar):</p>
+<ul>
+<li>🌸 <b>Digraph Garden</b> (after lesson 29): sh, ch, th (thin), th (this), ng, ck, qu, wh. Press <b>▶ Watch &amp; listen</b>: the two letters slide together into ONE tile ("one sound"), the sound plays, then each example word is read.</li>
+<li>📊 <b>Blend Charts</b> (after lesson 39): 28 cards. 16 start-of-word blends (st, sp, sn, sm, sl, fl, bl, cl, pl, gl, fr, tr, dr, gr, br, cr) and 12 end-of-word blends (ft, nd, nt, mp, lk, lt, ld, sk, st, ct, lf, lp). The two letters have two colours but sit in one box: <b>both sounds are said</b>, one right after the other (unlike a digraph). Tap a word: it opens a Blend panel (sounds, slid together, whole word).</li>
+<li>🌿 <b>Vowel Team Garden</b> (after lesson 59) and 🔤 <b>Odd Pairs</b> (ph, kn, wr; after lesson 66): the same slide-together animation for ai, ay, ee, ea, oa, ow, igh, ie, oo, ar, or, er, ir, ur, ou, oi, oy, ue, ew, aw.</li>
+</ul>
+<p>In total there are 28 blend cards, 33 digraph cards and 308 different example words. Each card only uses sounds Leina has already met by the lesson it is placed after, so she can sound out every word. A few cards are short because there are few simple, familiar words for them (for example <i>gl</i>, <i>ld</i>, <i>ct</i> and <i>ph</i>); a few words whose computer voice was unclear were left out. Nothing strange has been added just to fill a card.</p>
+<p><b>👆 Follow the pointer</b> (button in every top bar, or ⚙️ Settings; it is remembered): a big dark underline and arrow move under each letter group <b>exactly while its sound is heard</b>, then sweep under the whole word as it is said. In sentences and stories the words light up one by one. It works in the Blend step, Words step, sentences, stories and every chart. The timing was measured from the real audio, not guessed; it is calm (no flashing), high-contrast, and goes still when the device asks for reduced motion. Use it for echo reading: she points with her finger along the arrow and says the sounds with the voice.</p>
+
 <h2>5. Suggested schedule up to Std 2 (Mon 4 Jan 2027)</h2>
 <p>School is on <b>Mon 4 Jan 2027</b> (KPM calendar). Today she has about 5 weeks. Leina found "sh/ch" hard, so the plan quickly refreshes the early lessons and then <b>spends the most time on digraphs</b>.</p>
 <table><tr><th>When</th><th>Lessons</th><th>Plan</th></tr><tr><td><b>Week 1</b><br><span class='small'>Mon 30 Nov – Sun 6 Dec</span></td><td>Stage 1 quick pass (lessons 1–12)</td><td>Two short lessons a day on Mon–Fri (1–2, 3–4, 5–6, 7–8, 9–10), then 11 on Sat and the Check-up (12) on Sun. She has met most of these letters, so aim for 3 stars first time and move on quickly. If she is flying, use ⚙️ → "skip ahead".</td></tr><tr><td><b>Week 2</b><br><span class='small'>Mon 7 – Sun 13 Dec</span></td><td>Stage 2: CVC Champions (lessons 13–19)</td><td>One lesson a day (13–17), lesson 18 on Sat, the Check-up (19) on Sun. Focus on blending, not guessing.</td></tr><tr><td><b>Week 3</b><br><span class='small'>Mon 14 – Sun 20 Dec</span></td><td>Stage 3, part 1: sh and ch (lessons 20–23)</td><td>SLOW WEEK. One lesson a day Mon–Thu. Friday: redo the hardest one. Weekend: re-read the stories aloud for fun. This is where Leina found things hard, so spend the time here.</td></tr><tr><td><b>Week 4</b><br><span class='small'>Mon 21 – Sun 27 Dec</span></td><td>Stage 3, part 2: th, ng, qu, wh (lessons 24–29)</td><td>Lessons 24–27 Mon–Thu, Digraph Mix (28) Fri, Digraph Check-up (29) on the weekend. Repeat any lesson that got 1 star.</td></tr><tr><td><b>Week 5</b><br><span class='small'>Mon 28 Dec – Sun 3 Jan</span></td><td>Stage 4 begins: blends (lessons 30–34)</td><td>One lesson a day (30–34). On the weekend replay her favourite stories. Starting Std 2 on Mon 4 Jan 2027.</td></tr><tr><td><b>Jan 2027 (Std 2 Term 1)</b><br><span class='small'>from Mon 4 Jan</span></td><td>Finish Stage 4 (35–39), start Stage 5 (40–45)</td><td>Keep it to 10 minutes on school days, 3–4 lessons a week. Term 1 holiday is 6–14 Mar 2027 (check Yuk Chai's calendar).</td></tr><tr><td><b>Feb – Apr 2027</b><br><span class='small'></span></td><td>Stage 6: Vowel Teams (46–59)</td><td>About 2 lessons a week, plus re-reading earlier stories. Slow and steady wins.</td></tr><tr><td><b>Apr – Jun 2027</b><br><span class='small'></span></td><td>Stage 7: Reading Rocket (60–68)</td><td>Longer words, endings, tricky spellings. Pair with real picture books from the library.</td></tr></table>
@@ -185,7 +239,7 @@ footer.note{font-size:.8rem;opacity:.7;text-align:center;margin:30px 10px}
 <li>Keep the <b>whole folder</b> together: <code>index.html</code>, <code>parent-guide.html</code> and the <code>audio</code> folder (about 35 MB). Open <code>index.html</code> in Chrome, Edge, Firefox or Safari on a computer or Android tablet. It works fully offline.</li>
 <li><b>iPad/iPhone:</b> iOS often blocks local files in the Files app. The easiest way is to put the folder on any free static host (for example Netlify Drop, or a <b>new</b> GitHub Pages repo) and open the link in Safari, then <i>Share → Add to Home Screen</i>. Don't overwrite your existing repository – use a separate folder or repo.</li>
 <li>Stars and progress are saved in the browser (localStorage) on <b>that device and browser</b>. Using a different device starts from zero. Use ⚙️ → "skip ahead" to mark stages as done.</li>
-<li>Settings (⚙️): speaking speed (slow/normal), letter colours, text size, voice, skip stages, reset progress.</li>
+<li>Settings (⚙️): speaking speed (slow/normal), letter colours, Follow the pointer, text size, voice, skip stages, reset progress.</li>
 <li><b>Colours:</b> each sound (grapheme) gets a colour that always differs from its neighbour: red, blue, green, orange. For longer words, colour changes at each syllable. Turn colours off when she is ready to read plain black text.</li>
 </ul>
 

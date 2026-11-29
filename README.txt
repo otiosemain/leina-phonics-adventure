@@ -11,7 +11,7 @@ Keep this whole folder together:
 
   index.html          the course (start here)
   parent-guide.html   notes for parents and carers
-  audio/              recorded voices and sounds (about 35 MB)
+  audio/              recorded voices and sounds (about 36 MB)
   README.txt          this file
   CREDITS.txt         credits for the human vowel recordings (CC BY 3.0)
 
@@ -36,6 +36,21 @@ up to longer words and a final story. Each lesson has:
   Story     a short comic-style story
   Tricky    sight words for that stage (when there are some)
   Quest     a short self-check game (stars are saved)
+
+CHARTS (open from the map, or the chart button inside a lesson)
+---------------------------------------------------------------
+  Digraph Garden       sh ch th th ng ck qu wh   (after lesson 29)
+  Blend Charts         16 start blends + 12 end blends   (after lesson 39)
+  Vowel Team Garden    ai ay ee ea oa ow igh ie oo ar or er ir ur ou oi oy ue ew aw   (after lesson 59)
+  Odd Pairs            ph kn wr   (after lesson 66)
+Tap a blend word to hear it sound by sound, slid together, then whole.
+Press "Watch & listen" on a digraph to see two letters join into one sound.
+
+FOLLOW THE POINTER
+------------------
+The finger button (top bar, or Settings) turns on a pointer that moves under
+each sound as it is heard, then sweeps under the whole word. Sentences and
+stories light up word by word. The timing is measured from the audio files.
 
 Use it for about 10–15 minutes a day. Please read parent-guide.html
 before you start: it covers pure sounds (say "mmm", not "muh"), blending
