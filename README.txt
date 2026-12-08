@@ -37,6 +37,15 @@ up to longer words and a final story. Each lesson has:
   Tricky    sight words for that stage (when there are some)
   Quest     a short self-check game (stars are saved)
 
+STORY TIME (open from the big button on the home screen)
+12 short comic stories, at least one per stage, in the style of Duolingo
+Stories. Each line: try to read it first (tap any word to hear it sounded
+out), then press the speaker to hear the whole line with the pointer. Quick
+questions, stars, confetti, a sticker book, and "Listen to the whole story"
+at the end. Every word is decodable from the sounds taught by that stage
+(plus taught tricky words). The first story is always open; others open with
+the stage's lesson stars, or open them all in Settings.
+
 CHARTS (open from the map, or the chart button inside a lesson)
 ---------------------------------------------------------------
   Digraph Garden       sh ch th th ng ck qu wh   (after lesson 29)
