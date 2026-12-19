@@ -289,6 +289,20 @@ footer.note{font-size:.8rem;opacity:.7;text-align:center;margin:30px 10px}
 .astat span{font-size:.88rem;font-weight:800;color:#5c3d00}
 @media (max-width:700px){.adv-hero{grid-template-columns:1fr}.adv-opts{grid-template-columns:1fr}.balloon{width:108px;height:122px;font-size:1.85rem}}
 @media (prefers-reduced-motion:reduce){.pet-bob,.pet-cheer,.balloon,.aopt.hint{animation:none!important}}
+
+/* === v8: Phase 2 Cloud Sync === */
+.sync-btn{position:relative;gap:3px}
+.sync-btn small{font-size:.7rem;font-weight:900;display:block;line-height:1}
+.sync-btn.on{background:#ebfbee;border-color:#2f9e44;color:#2b8a3e}
+.sync-btn.err{background:#fff5f5;border-color:#fa5252;color:#c92a2a}
+.sync-box{background:#f8f9fa;border:3px solid #dee2e6;border-radius:18px;padding:12px;margin-top:6px}
+.sync-box.on{background:#ebfbee;border-color:#51cf66}
+.sync-user{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.sync-av{width:38px;height:38px;border-radius:50%;border:2px solid #2f9e44;object-fit:cover;flex:none}
+.sync-meta{flex:1;min-width:0}
+.sync-meta b{display:block;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sync-meta small{display:block;font-size:.82rem;color:#495057}
+.sync-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 </style></head><body>
 <div class="top"><a class="ibtn" href="index.html" aria-label="Back to the lessons">🏠</a><h1>Parent guide</h1><button class="ibtn noprint" onclick="window.print()" aria-label="Print">🖨️</button></div>
 <div class="pg">
@@ -371,6 +385,14 @@ footer.note{font-size:.8rem;opacity:.7;text-align:center;margin:30px 10px}
 <li><b>Zero-penalty cheers &amp; 2-miss help.</b> Wrong taps never take away stars or coins. After two misses, the right answer glows and plays its sounded-out audio so she never gets stuck, and she still earns a coin for trying and tapping it.</li>
 <li><b>Streak &amp; pet (never dies).</b> Finishing Today's Adventure feeds and grows her pet (Dino, Kitty, Bunny or Dragon), updates her streak, and earns coins for hats, shades, capes, crowns and wings in the Pet Shop. Missing a day only makes the pet sleepy ("zzzz — tap Today's Adventure to wake me up!") — it never dies or loses items.</li>
 <li><b>Progress safety.</b> Everything is stored safely inside the same browser key (<code>leina-phonics-v1</code>) alongside her lesson stars, Story Time stickers and settings. Existing progress is never overwritten or reset.</li>
+</ul>
+
+<h2>4e. ☁️ Cloud Sync (Optional Google Sign-In)</h2>
+<p>Leina's Phonics Adventure works <b>100% offline</b> without signing in. If you want her stars, Story Time stickers, streak and pet to follow her across iPad, phone and computer, tap the <b>☁️</b> button (or open <b>⚙️ Settings → Cloud Sync</b>) and tap <b>Sign in with Google</b>.</p>
+<ul>
+<li><b>Zero-loss additive merge.</b> Signing in never overwrites or wipes existing progress. Lesson stars, charts, stories, stickers, coins, streak days and pet accessories from both the device and the cloud are merged additively (keeping every completed item and the highest stars).</li>
+<li><b>Sign out safely.</b> Signing out stops cloud syncing and keeps all progress right where it is on the device.</li>
+<li><b>Private &amp; isolated.</b> Cloud progress is stored privately under your signed-in Google account in its own dedicated <code>leina-phonics</code> path, completely separate from any other study app.</li>
 </ul>
 
 <h2>5. Suggested schedule up to Std 2 (Mon 4 Jan 2027)</h2>
