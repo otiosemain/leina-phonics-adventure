@@ -349,6 +349,41 @@ footer.note{font-size:.8rem;opacity:.7;text-align:center;margin:30px 10px}
 .chest-rew{background:#fff9db;border:4px dashed #f59f00;border-radius:22px;padding:14px;margin:12px 0;text-align:center}
 .chest-rew .re{font-size:3.2rem;line-height:1.1}
 @media (max-width:700px){.map-next{grid-template-columns:1fr}.mnode-row.l,.mnode-row.r{padding:0}.mnode{width:96%;min-width:0}}
+
+/* === v10: mobile layout === */
+html,body{max-width:100%;overflow-x:clip}
+.top{min-width:0}.top h1{min-width:0;overflow-wrap:anywhere}
+@media (max-width:600px){
+ .top{flex-wrap:wrap;gap:6px;padding:8px 10px;row-gap:6px}
+ .top h1{flex:1 1 calc(100% - 64px);font-size:1.02rem;order:0}
+ .top>*{order:2}
+ .top>:first-child,.top>h1{order:0}
+ .top>h1{flex:1 1 calc(100% - 130px)}
+ .top>a[href="parent-guide.html"]{order:1}
+ .top>span:first-child{font-size:1.5rem!important}
+ .top .pill{padding:4px 9px;font-size:.84rem}
+ .ibtn{min-width:44px;min-height:44px;font-size:1.15rem;border-radius:14px;border-width:2px}
+ .ibtn small{font-size:.58rem}
+ .top .ptog,.top .sync-btn{flex-direction:column;line-height:1}
+ .wrap,.adv-wrap{padding-left:10px;padding-right:10px}
+ .scene{position:relative;top:auto}
+ .adv-cta{padding:14px}.adv-cta .ae{font-size:2.4rem}.adv-cta .at b{font-size:1.3rem}
+ .mapbtn .me{font-size:2rem}.mapbtn .mt b{font-size:1.1rem}
+ .pet-svg{width:72px;height:72px}
+ .bub .av{width:48px;height:48px;font-size:1.7rem}.bub .bb{max-width:calc(100% - 60px)}
+ .bub .tx{font-size:1.45rem}
+ .adv-opts{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.aopt{min-height:80px;padding:8px 4px;font-size:1.25rem}.aopt .ae{font-size:2.3rem}.aopt .al{font-size:1.1rem}
+ .adv-opts.col{grid-template-columns:1fr}
+ .balloon{width:96px;height:110px;font-size:1.7rem}.pop-grid{gap:12px}
+ .bw-slot{min-width:58px;height:64px;font-size:1.8rem;padding:0 8px}.bw-tile{min-width:56px;height:60px;font-size:1.7rem;padding:0 10px}
+ .chest-word{font-size:2.2rem}.chest-pics{gap:8px}
+ .mnode{min-width:0;width:100%}.mnode-row.l,.mnode-row.r{padding:0}
+ .modal>div{max-width:calc(100vw - 20px);box-sizing:border-box}
+ .seg{flex-wrap:wrap}
+ .sdock .btn{min-width:0;flex:1 1 30%;padding-left:8px;padding-right:8px;font-size:.95rem}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:380px){.top .pill{font-size:.78rem;padding:3px 7px}.ibtn{min-width:44px}}
 </style></head><body>
 <div class="top"><a class="ibtn" href="index.html" aria-label="Back to the lessons">🏠</a><h1>Parent guide</h1><button class="ibtn noprint" onclick="window.print()" aria-label="Print">🖨️</button></div>
 <div class="pg">
