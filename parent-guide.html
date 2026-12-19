@@ -441,6 +441,36 @@ html,body{max-width:100%;overflow-x:clip}
 @media (max-width:370px){.vb-lbl b{font-size:11px}.vb-lbl small{font-size:9px}}
 @media (max-width:600px){.v-tower{right:10%}}
 @media (max-width:600px){.v-tree{left:8%}.v-shop{left:6%}}
+
+/* === v12: Village Phase 2 — tap-to-walk, pet tap, calm idle === */
+.v-pet{transform:translate(-50%,-100%);pointer-events:auto;cursor:pointer;transition:none}
+.v-pet-flip{display:block;width:100%;transform-origin:50% 100%;transition:transform .12s}
+.v-pet:focus-visible{outline:4px solid #fff;outline-offset:2px;border-radius:20px}
+.v-pet.walking .v-pet-flip .v-pet-svg{animation:vhop .26s ease-in-out infinite}
+.v-pet.v-jump .v-pet-flip{animation:vjump .65s ease}
+.v-bubble.v-pop{animation:vpop .35s ease}
+@keyframes vhop{0%,100%{transform:translateY(0) scaleY(1)}35%{transform:translateY(-14%) scaleY(1.04)}60%{transform:translateY(-16%)}85%{transform:translateY(0) scaleY(.95)}}
+@keyframes vjump{0%{transform:translateY(0) rotate(0)}30%{transform:translateY(-28%) rotate(-6deg)}55%{transform:translateY(0) rotate(6deg)}75%{transform:translateY(-10%) rotate(-3deg)}100%{transform:translateY(0) rotate(0)}}
+@keyframes vpop{0%{transform:scale(.7)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+.v-puff{position:absolute;width:3.2%;aspect-ratio:1;border-radius:50%;background:rgba(255,248,230,.85);border:2px solid rgba(160,120,70,.35);transform:translate(-50%,-60%);pointer-events:none;z-index:3;animation:vpuff .5s ease-out forwards}
+@keyframes vpuff{0%{opacity:.9;transform:translate(-50%,-60%) scale(.5)}100%{opacity:0;transform:translate(-90%,-140%) scale(1.6)}}
+.vb.v-arrive .vb-art{animation:varr .45s ease}
+@keyframes varr{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+.v-bg .cloud,.v-bg g{} 
+@keyframes vdrift{0%{transform:translateX(0)}50%{transform:translateX(26px)}100%{transform:translateX(0)}}
+@keyframes vshim{0%,100%{filter:drop-shadow(0 0 0 rgba(255,224,102,0))}50%{filter:drop-shadow(0 0 10px #ffe066) drop-shadow(0 0 18px #fab005)}}
+@keyframes vzzz{0%{opacity:0;transform:translate(0,6px) scale(.7)}30%{opacity:1}100%{opacity:0;transform:translate(10px,-22px) scale(1.1)}}
+.v-next span{animation:vshim 2.8s ease-in-out infinite}
+.v-chest{animation:vshim 2.2s ease-in-out infinite;display:inline-block}
+.v-zzz{position:absolute;right:-4%;top:18%;pointer-events:none;color:#7950f2;font-weight:900}
+.v-zzz i{position:absolute;font-style:normal;animation:vzzz 3.2s ease-in-out infinite;opacity:0}
+.v-zzz i:nth-child(1){font-size:14px;animation-delay:0s}.v-zzz i:nth-child(2){font-size:18px;left:10px;animation-delay:1s}.v-zzz i:nth-child(3){font-size:22px;left:22px;animation-delay:2s}
+.vb{transition:filter .15s,transform .1s}
+@media (hover:hover){.vb:hover .vb-art{filter:drop-shadow(0 0 8px rgba(255,236,160,.95)) brightness(1.05)}}
+.vb:active .vb-art,.vb:focus-visible .vb-art{filter:drop-shadow(0 0 10px #ffe066) brightness(1.06)}
+@media (prefers-reduced-motion:reduce){.v-next span,.v-chest,.v-zzz i,.v-pet.walking .v-pet-flip .v-pet-svg,.v-pet.v-jump .v-pet-flip,.v-bubble.v-pop,.vb.v-arrive .vb-art,.v-puff{animation:none!important}.v-zzz i{opacity:.8}}
+.v-cloud{animation:vdrift 22s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.v-cloud{animation:none!important}}
 </style></head><body>
 <div class="top"><a class="ibtn" href="index.html" aria-label="Back to the lessons">🏠</a><h1>Parent guide</h1><button class="ibtn noprint" onclick="window.print()" aria-label="Print">🖨️</button></div>
 <div class="pg">
