@@ -1340,7 +1340,7 @@ const SYNC={
      this.pullAndMerge().then(()=>this.setState("on")).catch(e=>this.setState(navigator.onLine===false?"offline":"err",e));
     }else{
      try{localStorage.setItem(SYNC_AUTH_KEY,"0")}catch(e){}
-     if(!this.signingIn)this.setState("out");
+     if(!this.signingIn&&this.state!=="err")this.setState("out");
     }
    });
    return this.fb;
@@ -1384,19 +1384,24 @@ const SYNC={
  },
  signIn(){
   if(this.state==="file"){toast("Open the web link to sign in with Google.");return}
-  this.setState("busy");this.signingIn=true;
-  /* If Firebase is already preloaded, open the popup synchronously inside the tap (keeps the user gesture on mobile). */
-  const go=()=>{
-   const prov=new this.fb.A.GoogleAuthProvider();prov.setCustomParameters({prompt:"select_account"});
-   return this.fb.A.signInWithPopup(this.fb.auth,prov).catch(e=>{
-    const c=e&&e.code||"";
-    if(/popup-blocked|operation-not-supported/.test(c))return this.fb.A.signInWithRedirect(this.fb.auth,prov);
-    if(/popup-closed-by-user|cancelled-popup/.test(c)){this.setState("out");return}
-    throw e;
-   });
-  };
-  (this.fb?(()=>{try{return Promise.resolve(go())}catch(e){return Promise.reject(e)}})():this.load().then(go)).catch(e=>this.setState(navigator.onLine===false?"offline":"err",e))
-   .then(()=>{this.signingIn=false;if(!this.user&&this.state==="busy")this.setState("out")});
+  if(!this.fb){
+   /* Firebase not ready yet: never await before the popup (iOS would lose the tap). Load, then ask for one more tap. */
+   this.setState("busy");
+   this.load().then(()=>{this.lastErr="";this.setState("out");toast("Ready! Tap Sign in with Google again 🔑")})
+    .catch(e=>this.setState(navigator.onLine===false?"offline":"err",e));
+   return;
+  }
+  this.signingIn=true;
+  const prov=new this.fb.A.GoogleAuthProvider();prov.setCustomParameters({prompt:"select_account"});
+  let p;
+  try{p=this.fb.A.signInWithPopup(this.fb.auth,prov)}catch(e){p=Promise.reject(e)}   /* called synchronously inside the tap */
+  this.setState("busy");
+  p.catch(e=>{
+   const c=e&&e.code||"";
+   if(/popup-closed-by-user|cancelled-popup/.test(c)){this.setState("out");return}
+   if(/popup-blocked/.test(c)){this.setState("err",{code:c,message:"Your browser blocked the sign-in pop-up. Allow pop-ups for this site and tap Sign in with Google again."});return}
+   this.setState(navigator.onLine===false?"offline":"err",e);
+  }).then(()=>{this.signingIn=false;if(!this.user&&this.state==="busy")this.setState("out")});
  },
  async signOut(){
   try{if(this.fb&&this.user)await this.flush()}catch(e){}
@@ -1437,7 +1442,12 @@ function bindSyncPanel(root){
  if(so)so.onclick=()=>SYNC.signOut();
  if(sn)sn.onclick=()=>{SYNC.setState("busy");SYNC.pullAndMerge().then(()=>{SYNC.setState("on");toast("Synced! ☁️")}).catch(e=>SYNC.setState("err",e))};
 }
-if(SYNC.state!=="file"){try{if(localStorage.getItem(SYNC_AUTH_KEY)==="1"){SYNC.setState("busy");SYNC.load().catch(e=>SYNC.setState(navigator.onLine===false?"offline":"err",e))}}catch(e){}}
+if(SYNC.state!=="file"){let was=false;try{was=localStorage.getItem(SYNC_AUTH_KEY)==="1"}catch(e){}
+ if(was)SYNC.setState("busy");
+ /* Eager background preload so the sign-in popup can open synchronously on tap. Silent when offline. */
+ if(navigator.onLine!==false)SYNC.load().catch(e=>{if(was)SYNC.setState(navigator.onLine===false?"offline":"err",e)});
+ else if(was)SYNC.setState("offline");
+ addEventListener("online",()=>{if(!SYNC.fb)SYNC.load().catch(()=>{})});}
 /* Test hook for deterministic Playwright merge & sync verification */
 window.__leinaSync={
  merge:mergeProgress,
