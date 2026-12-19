@@ -243,10 +243,10 @@ footer.note{font-size:.8rem;opacity:.7;text-align:center;margin:30px 10px}
 .aopt.ok{background:#d3f9d8;border-color:#2f9e44;box-shadow:0 4px 0 #2f9e44}
 .aopt.bad{background:#ffe3e3;border-color:#e03131;animation:shake .4s}
 .aopt.hint{background:#fff3bf;border-color:#f59f00;box-shadow:0 0 0 5px rgba(250,176,5,.35);animation:hpulse 1s ease-in-out infinite}
-@keyframes hpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@keyframes hpulse{0%,100%{box-shadow:0 0 0 4px rgba(250,176,5,.35)}50%{box-shadow:0 0 0 9px rgba(250,176,5,.55)}}
 /* Sound pop balloons */
 .pop-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin:16px 0}
-.balloon{width:128px;height:142px;border-radius:50% 50% 48% 48% / 55% 55% 45% 45%;border:4px solid #1b2a49;background:var(--bc,#4dabf7);color:#fff;font-size:2.2rem;font-weight:900;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer;box-shadow:inset -10px -12px 0 rgba(0,0,0,.12),0 6px 0 rgba(0,0,0,.12);animation:bfloat 2.8s ease-in-out infinite}
+.balloon{width:128px;height:142px;border-radius:50% 50% 48% 48% / 55% 55% 45% 45%;border:4px solid #1b2a49;background:var(--bc,#4dabf7);color:#fff;font-size:2.2rem;font-weight:900;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer;box-shadow:inset -10px -12px 0 rgba(0,0,0,.12),0 6px 0 rgba(0,0,0,.12);}
 .balloon:nth-child(2){animation-delay:.4s}.balloon:nth-child(3){animation-delay:.8s}.balloon:nth-child(4){animation-delay:1.2s}
 .balloon::after{content:"";position:absolute;bottom:-16px;left:50%;width:3px;height:16px;background:#495057;transform:translateX(-50%)}
 @keyframes bfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
