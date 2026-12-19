@@ -384,6 +384,63 @@ html,body{max-width:100%;overflow-x:clip}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:380px){.top .pill{font-size:.78rem;padding:3px 7px}.ibtn{min-width:44px}}
+
+/* === v11: Village Hub (Village Phase 1) === */
+.village{position:relative;width:100%;max-width:1000px;margin:8px auto 6px;aspect-ratio:1000/900;border:5px solid #1b2a49;border-radius:28px;overflow:hidden;box-shadow:0 8px 0 #1b2a49;background:#74c0fc;container-type:inline-size}
+.v-bg{position:absolute;inset:0;width:100%;height:100%}
+.vb{position:absolute;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#1b2a49;background:none;border:0;padding:0;font:inherit;cursor:pointer;min-width:44px;min-height:44px;-webkit-tap-highlight-color:transparent;z-index:2}
+.vb:focus-visible{outline:5px solid #fff;outline-offset:3px;border-radius:18px}
+.vb-art{display:block;width:100%;position:relative}
+.vb-art svg{display:block;width:100%;height:auto}
+.vb:active .vb-art{transform:scale(.96)}
+.vb-lbl{display:flex;flex-direction:column;align-items:center;margin-top:-4%;padding:.35em .7em;background:#fffbea;border:3px solid #1b2a49;border-radius:14px;box-shadow:0 3px 0 #1b2a49;text-align:center;line-height:1.15}
+.vb-lbl b{font-size:clamp(13px,2.3cqw,23px);font-weight:900;white-space:nowrap}
+.vb-lbl small{font-size:clamp(10px,1.45cqw,15px);font-weight:800;color:#3b2f00;white-space:nowrap}
+.v-tree{left:10%;top:5%;width:24%}
+.v-tower{right:10%;top:4%;width:21%}
+.v-shop{left:3%;top:47%;width:23%}
+.v-cot{right:3%;top:47%;width:23%}
+.v-gate{left:50%;top:36%;width:27%;transform:translateX(-50%)}
+.v-gate:active{transform:translateX(-50%)}
+.v-gate.nextup .vb-art{filter:drop-shadow(0 0 10px #ffe066) drop-shadow(0 0 18px #fab005)}
+.v-gate.nextup .vb-lbl{background:#ffd43b;border-color:#e67700}
+.v-chest{position:absolute;right:-6%;top:-4%;font-size:clamp(22px,4.5cqw,44px);filter:drop-shadow(0 0 8px #ffe066)}
+.v-next{position:absolute;left:50%;top:25%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.v-next span{background:#e03131;color:#fff;font-weight:900;letter-spacing:.06em;font-size:clamp(12px,2cqw,20px);padding:.25em .8em;border:3px solid #1b2a49;border-radius:12px;box-shadow:0 0 0 4px #ffe066,0 4px 0 #1b2a49}
+.v-next i{font-style:normal;color:#e03131;font-size:clamp(14px,2.4cqw,24px);line-height:1;text-shadow:0 0 3px #fff}
+.v-pet{position:absolute;left:50%;top:74%;transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;pointer-events:none;width:17%}
+.v-pet-svg{width:100%!important;height:auto!important}
+.v-bubble{position:relative;margin-bottom:2%;padding:.3em .7em;background:#fff;border:3px solid #1b2a49;border-radius:16px;font-weight:900;font-size:clamp(11px,1.7cqw,17px);color:#1b2a49;white-space:nowrap;box-shadow:0 3px 0 #1b2a49}
+.v-bubble::after{content:"";position:absolute;left:50%;bottom:-9px;width:12px;height:12px;background:#fff;border-right:3px solid #1b2a49;border-bottom:3px solid #1b2a49;transform:translateX(-50%) rotate(45deg)}
+.v-quick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px auto 4px;max-width:1000px}
+.v-quick .btn{min-height:44px}
+.v-charts{display:flex;flex-direction:column;gap:10px}
+.v-charts .btn{width:100%;min-height:48px;font-size:1.1rem;box-sizing:border-box}
+.v-cot-pet{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:12px}
+.v-cot-pet .pname{font-size:1.3rem;font-weight:900}
+@media (max-width:600px){.village{border-width:4px;border-radius:22px;margin-top:6px}.vb-lbl{border-width:2px;border-radius:10px;padding:.25em .45em;box-shadow:0 2px 0 #1b2a49}.v-next span{border-width:2px;box-shadow:0 0 0 3px #ffe066,0 3px 0 #1b2a49}.v-bubble{border-width:2px}}
+.v-pet-svg{overflow:visible}
+
+/* village: undo legacy card styles on reused hooks + label fit */
+.vb.storybtn,.vb.adv-cta{display:flex;flex-direction:column;align-items:center;gap:0;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:#1b2a49;text-align:center;min-height:44px;transition:none}
+.vb.adv-cta:active{transform:translateX(-50%);box-shadow:none}
+.vb.storybtn:active{transform:none}
+.vb-lbl{width:max-content;min-width:100%;box-sizing:border-box}
+@media (max-width:600px){
+ .vb-lbl{padding:.2em .35em}
+ .vb-lbl b{font-size:11.5px}.vb-lbl small{font-size:9.5px}
+ .v-tree{left:4%}.v-tower{right:4%}
+ .v-shop{left:2%;top:50%}.v-cot{right:2%;top:50%}
+ .v-gate{top:34%}
+ .v-next{top:23%}
+ .v-pet{top:77%;width:18%}
+ .v-bubble{font-size:10.5px}
+}
+@media (max-width:600px){.v-tower{right:6%}.v-shop{left:4%}.v-pet{top:75%;width:17%}}
+@media (max-width:600px){.v-tree{left:6%}.v-pet{top:74%;width:15%}}
+@media (max-width:370px){.vb-lbl b{font-size:11px}.vb-lbl small{font-size:9px}}
+@media (max-width:600px){.v-tower{right:10%}}
+@media (max-width:600px){.v-tree{left:8%}.v-shop{left:6%}}
 </style></head><body>
 <div class="top"><a class="ibtn" href="index.html" aria-label="Back to the lessons">🏠</a><h1>Parent guide</h1><button class="ibtn noprint" onclick="window.print()" aria-label="Print">🖨️</button></div>
 <div class="pg">
