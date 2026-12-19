@@ -2,7 +2,7 @@ Leina's Phonics Adventure
 =========================
 
 A self-contained English phonics course for Leina (Std 1, going into Std 2
-at SJKC Yuk Chai). Open it on a tablet, phone or computer. No internet is
+). Open it on a tablet, phone or computer. No internet is
 needed once the files are on the device.
 
 HOW TO OPEN
@@ -36,6 +36,12 @@ up to longer words and a final story. Each lesson has:
   Story     a short comic-style story
   Tricky    sight words for that stage (when there are some)
   Quest     a short self-check game (stars are saved)
+
+TODAY'S ADVENTURE (big green button at the top of the home screen)
+A ~5-minute guided daily session (8 quick game items: Listen & Tap, Build
+the Word with tap or drag, Sound Pop balloons, and Story checks), a comic
+pet she can name, feed and dress up with coins (missing a day only makes it
+sleepy, never dead), and gentle 2-miss help with zero-penalty scoring.
 
 STORY TIME (open from the big button on the home screen)
 12 short comic stories, at least one per stage, in the style of Duolingo
