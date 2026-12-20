@@ -641,6 +641,38 @@ a.scard:active{transform:translateY(3px)}
  .btn,.ibtn,.aopt,.ch,.qo,.chip,.u,.lt,.pchoice,.mnode,.bw-tile{transition:none}
 }
 .ptog.on{background:#1b2a49;border-color:#1b2a49;color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.18),0 4px 0 #0d1730}
+
+/* === v16: Visual Phase 3 — painted Story Time illustrations === */
+.stgrid{gap:16px}
+.scard.story-card{padding:0;gap:0;overflow:hidden;background:#fffdf6;border:3px solid var(--sc);border-radius:22px;min-height:0;
+ box-shadow:inset 0 2px 0 #fff,0 6px 0 rgba(120,80,20,.22);transition:transform .08s ease,box-shadow .08s ease}
+a.scard.story-card:active{transform:translateY(4px);box-shadow:inset 0 1px 0 #fff,0 2px 0 rgba(120,80,20,.22)}
+.story-card .sc-cover{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:#f6ead0;border-bottom:3px solid var(--sc)}
+.story-card .sc-img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.story-card .se{position:absolute;left:8px;bottom:8px;font-size:1.5rem;line-height:1;background:#fffdf6;border:2px solid #ecd7a8;border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 0 rgba(120,80,20,.2)}
+.story-card .sc-foot{display:flex;flex-direction:column;gap:3px;padding:10px 14px 12px;background:#fff8e8;text-align:left}
+.story-card .stt{font-size:1.12rem}
+.story-card .sk{right:8px;top:8px;background:#fffdf6;border:2px solid #f0c14b;border-radius:50%;width:46px;height:46px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;box-shadow:0 2px 0 rgba(120,80,20,.2)}
+.scard.story-card.done{background:#fffdf6;border-color:#3fb950}
+.scard.story-card.done .sc-cover{border-bottom-color:#3fb950}
+.scard.story-card.done .sc-foot{background:#eef9ef}
+.scard.story-card.locked{background:#f6f3ec;border-color:#b8b0a2;border-style:solid;box-shadow:0 4px 0 rgba(90,80,60,.15);color:#5f5a52}
+.story-card.locked .sc-cover{border-bottom-color:#b8b0a2}
+.story-card.locked .sc-img{filter:grayscale(.75) brightness(1.02);opacity:.7}
+.story-card.locked .sc-foot{background:#f1eee7}
+.story-card.locked .sc-lock{font-size:1.4rem}
+/* reader scene banner */
+.scene.story-scene{padding:0;overflow:hidden;gap:0;background:#fff8e8;border:4px solid #e0b45a;border-radius:24px;box-shadow:inset 0 2px 0 #fff,0 6px 0 rgba(120,80,20,.22);isolation:isolate}
+.story-scene .scene-art{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-bottom:3px solid #e0b45a;pointer-events:none;-webkit-user-drag:none}
+.story-scene .scene-row{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:6px 12px;background:#fff8e8}
+.story-scene .sc-em{font-size:2.3rem;line-height:1.1;letter-spacing:.04em}
+.story-scene .sc-cap{background:#fffdf6;border:2px solid #ecd7a8}
+@media (max-width:600px){
+ .story-scene .scene-art{aspect-ratio:2/1}
+ .story-scene .sc-em{font-size:1.9rem}
+ .story-card .se{width:36px;height:36px;font-size:1.25rem}
+}
+@media (min-width:601px){.story-scene{max-width:720px;width:100%;margin-left:auto;margin-right:auto}}
 </style></head><body>
 <div class="top"><a class="ibtn" href="index.html" aria-label="Back to the lessons">🏠</a><h1>Parent guide</h1><button class="ibtn noprint" onclick="window.print()" aria-label="Print">🖨️</button></div>
 <div class="pg">
