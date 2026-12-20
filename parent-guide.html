@@ -727,6 +727,132 @@ a.scard.story-card:active{transform:translateY(4px);box-shadow:inset 0 1px 0 #ff
  .v-ripple{opacity:0}
  #pet-card.dragging .v-pet-flip .pet-art{transform:none}
 }
+
+/* ---------- SB-16: mini-games + Surprise Egg + Play badge ---------- */
+.mg-pill{display:inline-flex;align-items:center;justify-content:center;min-width:56px;min-height:48px;padding:4px 14px;border-radius:16px;background:#fffaf0;border:3px solid #e2c99a;color:#1f2433;font-weight:900;font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.15;letter-spacing:.03em;box-shadow:0 3px 0 #d9bd86}
+.mg-rep{margin:6px auto;display:flex}
+.mg-tip{margin-top:6px;color:#6b5a3e;font-weight:700;text-align:center}
+@keyframes mgwobble{0%,100%{transform:none}20%{transform:translateX(-7px) rotate(-4deg)}40%{transform:translateX(6px) rotate(4deg)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.wobble{animation:mgwobble .48s ease}
+.hint{animation:mghint 1s ease-in-out infinite}
+@keyframes mghint{0%,100%{box-shadow:0 0 0 4px #ffe066,0 0 14px #fab005}50%{box-shadow:0 0 0 7px #ffd43b,0 0 26px #f59f00}}
+.mg-burst{position:fixed;width:0;height:0;pointer-events:none;z-index:9999}
+.mg-burst i{position:absolute;font-style:normal;font-size:22px;transform:translate(-50%,-50%);animation:mgburst .85s ease-out forwards}
+@keyframes mgburst{0%{opacity:1;transform:translate(-50%,-50%) scale(.4)}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.2)}}
+/* Feed Mochi */
+.mg-feed-stage{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 6px 4px;border-radius:24px;background:linear-gradient(180deg,#fff4dc,#fbe6bf);border:3px solid #ecd3a0}
+.mg-pet{position:relative;width:clamp(120px,26vw,190px);flex:none;display:flex;justify-content:center}
+.mg-pet-svg{width:100%!important;height:auto!important;aspect-ratio:1/1}
+.mg-mat{position:absolute;left:4%;right:4%;bottom:-2%;height:16%;border-radius:50%;background:#f4a7b9;border:3px solid #d77f95;z-index:-1}
+.mg-pet.mouth-open{filter:drop-shadow(0 0 10px #ffd43b)}
+.mg-pet.chomp .mg-pet-svg{animation:mgchomp .7s ease}
+@keyframes mgchomp{0%{transform:none}25%{transform:scale(1.12,.9)}50%{transform:translateY(-12%) scale(.95,1.08)}75%{transform:scale(1.05,.95)}100%{transform:none}}
+.mg-say{background:#fffdf6;border:3px solid #e2c99a;border-radius:18px;padding:8px 14px;font-weight:900;font-size:clamp(1.05rem,3.4vw,1.5rem);color:#2b2d42;box-shadow:0 3px 0 #dcc38a;max-width:60%}
+.mg-target{display:inline-block;background:#fff3bf;border-radius:10px;padding:0 8px;font-size:1.25em;color:#1f2433}
+.mg-snacks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.snack{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px 12px;border-radius:22px;border:3px solid #ecd7a8;background:#fffdf6;cursor:grab;box-shadow:inset 0 2px 0 #fff,0 5px 0 #dcc38a;min-height:120px;user-select:none;-webkit-user-select:none;transition:transform .1s}
+.snack:active{transform:translateY(3px);box-shadow:inset 0 1px 0 #fff,0 2px 0 #dcc38a}
+.snack .snack-food{font-size:clamp(2.6rem,9vw,4rem);line-height:1}
+.snack .snack-word{font-size:clamp(1.5rem,5vw,2.2rem)}
+.snack.held{opacity:.45}
+.snack.dim{opacity:.45}
+.snack.eaten{z-index:5}
+.snack.eaten .snack-food{animation:mgeat .42s ease-in forwards}
+@keyframes mgeat{to{transform:translate(var(--fx),var(--fy)) scale(.25);opacity:.2}}
+.snack.eaten .snack-word{background:#d3f9d8;border-color:#51cf66}
+.snack-ghost{position:fixed;z-index:9998;pointer-events:none;transform:translate(-50%,-50%) scale(1.08);width:110px;opacity:.95}
+/* River Hop */
+.rv-word{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:4px 0 8px}
+.rv-word .mg-rep{margin:0 0 0 6px}
+.rv-slot{color:#8a7a5c}
+.rv-slot.filled{color:#1f2433;background:#fff3bf}
+.rv-scene{position:relative;height:clamp(190px,34vw,270px);border-radius:24px;overflow:hidden;border:3px solid #9fd0f0;background:linear-gradient(180deg,#bfe6ff 0%,#bfe6ff 30%,#5cb8ee 30%,#3a9adf 100%)}
+.rv-water{position:absolute;inset:30% 0 0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.0) 0 26px,rgba(255,255,255,.22) 26px 44px,rgba(255,255,255,0) 44px 70px);animation:rvflow 6s linear infinite}
+@keyframes rvflow{to{background-position:140px 0}}
+.rv-bank{position:absolute;bottom:0;width:20%;height:78%;background:#8fd16a;border-top:8px solid #6fb84e}
+.rv-bank.left{left:0;border-radius:0 40% 0 0}
+.rv-bank.right{right:0;border-radius:40% 0 0 0}
+.rv-chest{position:absolute;right:3%;top:14%;font-size:clamp(2rem,6vw,3.2rem);transition:transform .3s}
+.rv-chest.open{animation:rvchest .6s ease}
+@keyframes rvchest{0%{transform:scale(1)}40%{transform:scale(1.35) rotate(-8deg)}100%{transform:scale(1.15)}}
+.rv-stones{position:absolute;left:20%;right:20%;top:46%;height:40%;display:flex;align-items:center;justify-content:space-around}
+.rv-stone{position:relative;width:clamp(44px,11vw,80px);height:clamp(30px,7vw,50px);border-radius:50%;background:#cfc6b8;border:3px solid #8d8478;box-shadow:inset 0 -5px 0 #a89f92,0 4px 0 rgba(0,40,80,.25)}
+.rv-stone .rv-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;color:#5d554a;font-size:1rem}
+.rv-stone.next{box-shadow:inset 0 -5px 0 #a89f92,0 0 0 5px #ffe066,0 0 18px #fab005}
+.rv-stone.done{background:#ffe8a3;border-color:#e0a526}
+.rv-pet{position:absolute;width:clamp(64px,15vw,110px);transform:translate(-50%,-78%);transition:left .45s cubic-bezier(.3,.9,.4,1),top .45s cubic-bezier(.3,.9,.4,1);pointer-events:none;z-index:3}
+.rv-pet-svg{width:100%!important;height:auto!important}
+.rv-pet.hop .rv-pet-svg{animation:rvhop .5s ease}
+@keyframes rvhop{0%{transform:none}45%{transform:translateY(-34%) scale(.96,1.06)}100%{transform:none}}
+.rv-choices{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.rv-choice{min-width:72px;min-height:72px;padding:6px;border-radius:20px;border:3px solid #ecd7a8;background:#fff6e3;cursor:pointer;box-shadow:inset 0 2px 0 #fff,0 5px 0 #dcc38a;display:inline-flex;align-items:center;justify-content:center}
+.rv-choice:active{transform:translateY(3px);box-shadow:inset 0 1px 0 #fff,0 2px 0 #dcc38a}
+.rv-choice .mg-pill{min-width:58px;min-height:54px;font-size:clamp(1.8rem,6vw,2.5rem)}
+.rv-choice.ok .mg-pill{background:#d3f9d8;border-color:#51cf66}
+/* Balloon Pop */
+.bl-sky{position:relative;margin-top:8px;min-height:clamp(300px,60vw,420px);border-radius:24px;overflow:hidden;border:3px solid #9fd0f0;background:linear-gradient(180deg,#8fd0fb 0%,#c3e8ff 70%,#dff3c8 100%);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;padding:18px 6px 70px;gap:4px}
+.bl-cloud{position:absolute;width:90px;height:30px;border-radius:30px;background:#fff;opacity:.85}
+.bl-cloud::before{content:"";position:absolute;left:18px;top:-16px;width:40px;height:40px;border-radius:50%;background:#fff}
+.bl-cloud.c1{left:8%;top:10%}.bl-cloud.c2{right:10%;top:22%;transform:scale(.8)}
+.bl{position:relative;display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:4px 0;cursor:pointer;min-width:56px;min-height:56px;animation:blfloat 5.5s ease-in-out infinite;animation-delay:var(--d)}
+.bl:nth-child(odd){margin-top:26px}
+@keyframes blfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px) translateX(var(--x))}}
+.bl-body{display:block;width:clamp(62px,15vw,104px);aspect-ratio:.86/1;border-radius:50% 50% 48% 48% / 56% 56% 44% 44%;background:var(--bc);border:3px solid #2b2d42;box-shadow:inset -9px -12px 0 rgba(0,0,0,.13),inset 8px 10px 0 rgba(255,255,255,.35)}
+.bl-knot{display:block;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:9px solid var(--bc);margin-top:-2px}
+.bl-knot::after{content:"";display:block;width:2px;height:26px;background:#6b5a3e;margin:8px 0 0 -1px}
+.bl-label{position:absolute;top:calc(clamp(62px,15vw,104px) * .42);left:50%;transform:translate(-50%,-50%);min-width:56px;min-height:44px;padding:2px 10px;font-size:clamp(1.45rem,5vw,2.1rem)}
+.bl.popped .bl-body,.bl.popped .bl-knot{animation:blpop .35s ease forwards}
+@keyframes blpop{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(0);opacity:0}}
+.bl.popped .bl-label{background:#d3f9d8;border-color:#51cf66}
+.bl.boing{animation:blboing .55s ease}
+@keyframes blboing{0%{transform:none}30%{transform:scale(1.12,.88) rotate(-5deg)}60%{transform:scale(.94,1.08) rotate(4deg)}100%{transform:none}}
+.bl.hint .bl-body{animation:mghint 1s ease-in-out infinite;border-radius:50%}
+.bl-pet{position:absolute;right:2%;bottom:2%;width:clamp(58px,12vw,92px);pointer-events:none}
+.bl-pet-svg{width:100%!important;height:auto!important}
+.bl-pet.cheer .bl-pet-svg{animation:mgchomp .7s ease}
+/* Surprise egg */
+.egg-zone{display:flex;flex-direction:column;align-items:center;margin:10px 0 4px}
+.egg{position:relative;width:clamp(120px,30vw,170px);aspect-ratio:.8/1;border:0;background:none;cursor:pointer;padding:0}
+.egg-top{position:absolute;inset:0;border-radius:50% 50% 50% 50% / 62% 62% 38% 38%;background:radial-gradient(circle at 35% 28%,#fff6d8 0 8%,#ffd6e8 9% 40%,#f7a8cf 70%,#e27fb0 100%);border:4px solid #7a3b5e;box-shadow:inset -8px -12px 0 rgba(120,40,80,.15),0 8px 0 rgba(0,0,0,.12);animation:eggidle 1.8s ease-in-out infinite}
+.egg-dots{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 62% 40%,#8e6cf0 0 7%,transparent 8%),radial-gradient(circle at 38% 62%,#4dabf7 0 6%,transparent 7%),radial-gradient(circle at 64% 72%,#ffd43b 0 7%,transparent 8%);pointer-events:none}
+@keyframes eggidle{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.egg.w1 .egg-top{animation:eggw1 .6s ease}
+.egg.w2 .egg-top{animation:eggw2 .7s ease}
+@keyframes eggw1{0%,100%{transform:none}25%{transform:rotate(-10deg)}50%{transform:rotate(9deg)}75%{transform:rotate(-5deg)}}
+@keyframes eggw2{0%,100%{transform:none}20%{transform:rotate(-16deg) scale(1.04)}40%{transform:rotate(15deg)}60%{transform:rotate(-10deg)}80%{transform:rotate(6deg)}}
+.egg-crack{position:absolute;left:18%;right:18%;top:46%;height:18%;opacity:0;background:linear-gradient(135deg,transparent 40%,#5a2a44 40% 48%,transparent 48%) ,linear-gradient(45deg,transparent 45%,#5a2a44 45% 53%,transparent 53%);pointer-events:none}
+.egg.c1 .egg-crack{opacity:.7;clip-path:inset(0 50% 0 0)}
+.egg.c2 .egg-crack{opacity:1}
+.egg.glow .egg-top{box-shadow:inset -8px -12px 0 rgba(120,40,80,.15),0 0 0 6px #ffe066,0 0 30px #fab005}
+.egg.hatched{pointer-events:none}
+.egg.hatched .egg-top{animation:egghatch .5s ease forwards}
+@keyframes egghatch{0%{transform:scale(1)}40%{transform:scale(1.2)}100%{transform:scale(.2) translateY(60%);opacity:0}}
+.egg.hatched .egg-dots,.egg.hatched .egg-crack{opacity:0;transition:opacity .3s}
+.egg-tip{font-weight:900;color:#7a3b5e;margin-top:6px;font-size:1.05rem}
+.egg-reward{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:4px;animation:eggreveal .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes eggreveal{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.egg-treat{width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:3rem;background:#fffaf0;border:3px solid #e2c99a;box-shadow:0 5px 0 #d9bd86;cursor:pointer;animation:eggidle 1.6s ease-in-out infinite}
+.egg-treat.fed{opacity:.35;animation:none}
+.egg-msg{font-weight:800;text-align:left;color:#2b2d42}
+#fin-pet.fed .pet-svg{animation:mgchomp .7s ease}
+/* Play badge on Adventure Gate */
+.v-play{position:absolute;left:50%;top:-6%;transform:translateX(-50%);z-index:4;background:#2f9e44;color:#fff;font-weight:900;font-size:clamp(11px,1.9cqw,18px);padding:.2em .7em;border:3px solid #1b5e20;border-radius:999px;box-shadow:0 3px 0 #1b5e20;white-space:nowrap;pointer-events:none;animation:vplay 1.6s ease-in-out infinite}
+.v-gate{position:absolute}
+@keyframes vplay{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.12)}}
+.v-gate.done-today .v-play{background:#f59f00;border-color:#b36b00;box-shadow:0 3px 0 #b36b00}
+@media (max-width:600px){
+ .mg-feed-stage{flex-direction:column;gap:4px}
+ .mg-say{max-width:100%}
+ .mg-pet{width:120px}
+ .snack{min-height:104px;padding:8px 2px 10px}
+ .bl-sky{grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:60px}
+ .bl:nth-child(odd){margin-top:0}
+ .rv-choice{min-width:64px;min-height:64px}
+}
+@media (prefers-reduced-motion:reduce){
+ .bl,.rv-water,.egg-top,.egg-treat,.v-play,.wobble,.hint,.mg-burst i,.snack.eaten .snack-food,.mg-pet.chomp .mg-pet-svg,.rv-pet.hop .rv-pet-svg,.bl.popped .bl-body,.bl.hint .bl-body{animation:none!important}
+ .rv-pet{transition:none}
+}
 </style></head><body>
 <div class="top"><a class="ibtn" href="index.html" aria-label="Back to the lessons">🏠</a><h1>Parent guide</h1><button class="ibtn noprint" onclick="window.print()" aria-label="Print">🖨️</button></div>
 <div class="pg">
