@@ -1,29 +1,40 @@
-CREDITS - human voice recordings used in Leina's Phonics Adventure
-===================================================================
-The five short-vowel sound clips (audio/p/p_a, p_-e, p_-i, p_0, p_-v) were made from
-human British-English word recordings by Judith Franck, published by
-Association Shtooka on Wikimedia Commons under the Creative Commons
-Attribution 3.0 licence (CC BY 3.0): https://creativecommons.org/licenses/by/3.0/
+CREDITS - voice recordings and text-to-speech used in Leina's Phonics Adventure
+===============================================================================
 
-For each clip, only the steady vowel (60-90 ms) was cut out of the word and lengthened to
-about 0.55-0.6 s using pitch-synchronous overlap-add (PSOLA), with a small pitch glide,
-fades and loudness matching. The result is therefore an adapted (derivative) work.
+1. Five short-vowel sound clips (audio/p/p_a.mp3, p_-e.mp3, p_-i.mp3, p_0.mp3, p_-v.mp3)
+----------------------------------------------------------------------------------------
+These five isolated short-vowel clips use human IPA vowel recordings from Wikimedia Commons,
+originally recorded by Denelson83 (2005) and dual-licensed under the GNU Free Documentation
+License (GFDL) and the Creative Commons Attribution-ShareAlike 3.0 Unported licence
+(CC BY-SA 3.0): https://creativecommons.org/licenses/by-sa/3.0/
 
-* p_a.mp3: a (æ) cut from the word "apple"
-    Source: https://upload.wikimedia.org/wikipedia/commons/c/c8/En-uk-apple.ogg
-    Author: Association Shtooka, Judith Franck   Licence: CC BY 3.0 us
-* p_-e.mp3: e (ɛ) cut from the word "less"
-    Source: https://upload.wikimedia.org/wikipedia/commons/2/2e/En-uk-less.ogg
-    Author: Association Shtooka, Judith Franck   Licence: CC BY 3.0 us
-* p_-i.mp3 (and the -ing, -ed, -es sounds): i (ɪ) cut from the word "it"
-    Source: https://upload.wikimedia.org/wikipedia/commons/4/43/En-uk-it.ogg
-    Author: Association Shtooka, Judith Franck   Licence: CC BY 3.0 us
-* p_0.mp3: o (ɒ) cut from the word "hot"
-    Source: https://upload.wikimedia.org/wikipedia/commons/d/d5/En-uk-hot.ogg
-    Author: Association Shtooka, Judith Franck   Licence: CC BY 3.0 us
-* p_-v.mp3: u (ʌ) cut from the word "love"
-    Source: https://upload.wikimedia.org/wikipedia/commons/9/9c/En-uk-love.ogg
-    Author: Association Shtooka, Judith Franck   Licence: CC BY 3.0 us
+For each clip, leading and trailing silence was trimmed, short fades were applied, and loudness
+was matched to the rest of audio/p/. These adapted clips remain licensed under CC BY-SA 3.0.
 
-Everything else (all other single sounds, words, sentences and stories) is generated
-by the Piper neural text-to-speech voice en_GB-cori-medium (Piper project: https://github.com/rhasspy/piper) and is not a human recording.
+* p_a.mp3: short a (/æ/)
+    Source: https://commons.wikimedia.org/wiki/File:Near-open_front_unrounded_vowel.ogg
+    Author: Denelson83 (Wikimedia Commons)   Licence: CC BY-SA 3.0 / GFDL
+* p_-e.mp3: short e (/ɛ/)
+    Source: https://commons.wikimedia.org/wiki/File:Open-mid_front_unrounded_vowel.ogg
+    Author: Denelson83 (Wikimedia Commons)   Licence: CC BY-SA 3.0 / GFDL
+* p_-i.mp3: short i (/ɪ/)
+    Source: https://commons.wikimedia.org/wiki/File:Near-close_near-front_unrounded_vowel.ogg
+    Author: Denelson83 (Wikimedia Commons)   Licence: CC BY-SA 3.0 / GFDL
+* p_0.mp3: short o (/ɒ/)
+    Source: https://commons.wikimedia.org/wiki/File:Open_back_rounded_vowel.ogg
+    Author: Denelson83 (Wikimedia Commons)   Licence: CC BY-SA 3.0 / GFDL
+* p_-v.mp3: short u (/ʌ/)
+    Source: https://commons.wikimedia.org/wiki/File:Open-mid_back_unrounded_vowel.ogg
+    Author: Denelson83 (Wikimedia Commons)   Licence: CC BY-SA 3.0 / GFDL
+
+2. Words, slow words, blends, syllables, sentences, and Story Time (w/, ws/, b/, y/, s/, ss/)
+---------------------------------------------------------------------------------------------
+Generated locally with Kokoro-82M (voice: af_bella, en-us), an open-source neural
+text-to-speech model released under the Apache-2.0 licence:
+https://huggingface.co/hexgrad/Kokoro-82M
+(via kokoro-onnx: https://github.com/thewh1teagle/kokoro-onnx)
+
+3. Remaining isolated consonant, digraph, and vowel-team sounds (other files in audio/p/)
+-----------------------------------------------------------------------------------------
+Generated with Piper neural text-to-speech (voice: en_GB-cori-medium,
+https://github.com/rhasspy/piper), plus the -ing/-ed/-es crossfaded endings.
