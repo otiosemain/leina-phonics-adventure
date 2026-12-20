@@ -867,6 +867,53 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none}
 @media (prefers-reduced-motion:reduce){#app.view-in{animation:none!important}}
 /* SB-17: keep the mobile top bar to two rows with the music toggle */
 @media (max-width:600px){.top{gap:3px}.top .pill{padding:4px 6px}}
+
+/* ---------- SB-18: livelier characters — breathing idle, idle behaviours, 8 tap reactions, juicier physics ---------- */
+.pet-art .pet-img,.pet-art .pet-layer{transform-origin:50% 100%}
+.pet-bob{animation:none}
+.pet-bob .pet-img{animation:pbreathe 3.2s ease-in-out infinite}
+.pet-bob .pet-layer{animation:pbreathe 3.2s ease-in-out infinite}
+@keyframes pbreathe{0%,100%{transform:scale(1,1) rotate(0deg) translateY(0)}30%{transform:scale(1.018,.978) rotate(-.8deg) translateY(-1px)}55%{transform:scale(.99,1.022) rotate(.4deg) translateY(-2.5px)}80%{transform:scale(1.012,.99) rotate(.9deg) translateY(-1px)}}
+.v-pet .v-pet-flip::before{animation:pshadow 3.2s ease-in-out infinite}
+@keyframes pshadow{0%,100%{transform:scaleX(1);opacity:1}55%{transform:scaleX(1.07);opacity:.85}}
+/* spontaneous idle behaviours (on the art wrapper) */
+.pet-art.idl-tilt{animation:idltIlt 1.9s ease-in-out}
+.pet-art.idl-tilt .pet-img,.pet-art.idl-tilt .pet-layer{animation-play-state:paused}
+@keyframes idltIlt{0%,100%{transform:none}18%{transform:rotate(-9deg) translateX(-2%)}38%{transform:rotate(-9deg) translateX(-2%)}58%{transform:rotate(8deg) translateX(2%)}78%{transform:rotate(7deg) translateX(2%)}90%{transform:rotate(-1deg)}}
+.pet-art.idl-hop{animation:idlHop 1.1s ease}
+@keyframes idlHop{0%,100%{transform:none}12%{transform:scale(1.06,.93)}28%{transform:translateY(-16%) scale(.96,1.06)}42%{transform:translateY(0) scale(1.07,.92)}56%{transform:translateY(-12%) scale(.97,1.05)}72%{transform:translateY(0) scale(1.05,.95)}86%{transform:scale(.99,1.02)}}
+.pet-art.idl-shimmy{animation:idlShimmy 1.5s ease-in-out}
+@keyframes idlShimmy{0%,100%{transform:none}12%{transform:rotate(-6deg) translateX(-3%)}28%{transform:rotate(6deg) translateX(3%)}44%{transform:rotate(-6deg) translateX(-3%)}60%{transform:rotate(6deg) translateX(3%)}76%{transform:rotate(-3deg)}90%{transform:rotate(1deg)}}
+.pet-art.idl-look{animation:idlLook 1.7s ease-in-out}
+@keyframes idlLook{0%,100%{transform:none}15%{transform:translateX(-4%) rotate(-3deg) scaleX(.98)}38%{transform:translateX(-4%) rotate(-3deg) scaleX(.98)}55%{transform:translateX(4%) rotate(3deg) scaleX(.98)}80%{transform:translateX(4%) rotate(3deg) scaleX(.98)}}
+.idl-fx{position:absolute;right:6%;top:-4%;font-size:clamp(14px,3vw,24px);pointer-events:none;z-index:8;animation:idlFx 1.6s ease-out forwards}
+@keyframes idlFx{0%{opacity:0;transform:translateY(6px) scale(.4)}25%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-18px) scale(1.05)}}
+/* new tap reactions */
+#pet-card.rx-kiss .v-pet-flip .pet-art{animation:rxKiss 1s ease}
+#pet-card.rx-roll .v-pet-flip .pet-art{animation:rxRoll 1.15s cubic-bezier(.3,.8,.4,1)}
+#pet-card.rx-star .v-pet-flip .pet-art{animation:rxStar 1.15s cubic-bezier(.3,.8,.4,1)}
+@keyframes rxKiss{0%{transform:none}18%{transform:rotate(-8deg) translateY(-4%) scale(1.03)}38%{transform:rotate(-10deg) translateY(-10%) scale(1.06,1.02)}55%{transform:rotate(-6deg) translateY(-6%)}72%{transform:rotate(4deg) translateY(-2%) scale(1.04,.97)}100%{transform:none}}
+@keyframes rxRoll{0%{transform:none}14%{transform:scale(1.12,.84)}42%{transform:translateY(-28%) rotate(180deg) scale(.96,1.04)}70%{transform:translateY(0) rotate(360deg) scale(1.12,.86)}84%{transform:rotate(360deg) scale(.96,1.05)}100%{transform:rotate(360deg)}}
+@keyframes rxStar{0%{transform:none}14%{transform:scale(1.14,.82)}40%{transform:translateY(-42%) scale(.9,1.14) rotate(-6deg)}52%{transform:translateY(-46%) scale(.92,1.12) rotate(6deg)}64%{transform:translateY(-38%) scale(.9,1.12) rotate(-4deg)}82%{transform:translateY(0) scale(1.14,.84)}92%{transform:scale(.97,1.04)}100%{transform:none}}
+#pet-card.rx-hop .v-pet-flip::before,#pet-card.rx-bounce .v-pet-flip::before,#pet-card.rx-star .v-pet-flip::before,#pet-card.rx-roll .v-pet-flip::before{animation:rxShadow .9s ease}
+@keyframes rxShadow{0%,100%{transform:scaleX(1);opacity:1}45%{transform:scaleX(.7);opacity:.55}}
+/* juicier action physics */
+.v-pet.walking .v-pet-flip .v-pet-svg{animation:vwaddle .42s ease-in-out infinite}
+@keyframes vwaddle{0%,100%{transform:translateY(0) rotate(-5deg) scale(1.04,.96)}25%{transform:translateY(-12%) rotate(0deg) scale(.97,1.05)}50%{transform:translateY(0) rotate(5deg) scale(1.04,.96)}75%{transform:translateY(-12%) rotate(0deg) scale(.97,1.05)}}
+.mg-pet.chomp .mg-pet-svg{animation:mgchew .9s ease}
+@keyframes mgchew{0%{transform:none}14%{transform:scale(1.14,.86)}28%{transform:translateY(-10%) scale(.94,1.08)}40%{transform:scale(1.1,.9)}54%{transform:translateY(-8%) scale(.95,1.07)}66%{transform:scale(1.07,.93)}80%{transform:translateY(-4%) scale(.98,1.03)}100%{transform:none}}
+.mg-pet.chomp{filter:drop-shadow(0 0 12px #ffd43b)}
+.rv-pet.hop .rv-pet-svg{animation:rvleap .55s cubic-bezier(.3,.7,.4,1)}
+@keyframes rvleap{0%{transform:scale(1.12,.84)}18%{transform:translateY(-18%) scale(.92,1.12)}50%{transform:translateY(-40%) scale(.96,1.08)}80%{transform:translateY(-4%) scale(1.02,.98)}90%{transform:scale(1.14,.84)}100%{transform:none}}
+/* 5-pet picker grid */
+.pet-grid.pet-pick{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:700px){.pet-grid.pet-pick{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.pet-grid.pet-pick .pchoice{grid-column:span 2;padding:8px 4px}.pet-grid.pet-pick .pchoice:nth-child(4){grid-column:2/span 2}}
+@media (prefers-reduced-motion:reduce){
+ .pet-bob .pet-img,.pet-bob .pet-layer,.v-pet .v-pet-flip::before,.pet-art.idl-tilt,.pet-art.idl-hop,.pet-art.idl-shimmy,.pet-art.idl-look,.idl-fx,
+ #pet-card.rx-kiss .v-pet-flip .pet-art,#pet-card.rx-roll .v-pet-flip .pet-art,#pet-card.rx-star .v-pet-flip .pet-art,
+ .v-pet.walking .v-pet-flip .v-pet-svg,.mg-pet.chomp .mg-pet-svg,.rv-pet.hop .rv-pet-svg{animation:none!important}
+ .idl-fx{display:none}
+}
 </style></head><body>
 <div class="top"><a class="ibtn" href="index.html" aria-label="Back to the lessons">🏠</a><h1>Parent guide</h1><button class="ibtn noprint" onclick="window.print()" aria-label="Print">🖨️</button></div>
 <div class="pg">
