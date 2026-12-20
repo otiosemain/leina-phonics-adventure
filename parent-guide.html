@@ -695,6 +695,38 @@ a.scard.story-card:active{transform:translateY(4px);box-shadow:inset 0 1px 0 #ff
  .v-pet.away .v-bubble{visibility:hidden}
 }
 @media (min-width:601px){.v-pet .v-bubble,.v-pet.flip-bub .v-bubble{bottom:62%}}
+
+/* ---------- SB-15: free village movement + playful pet reactions ---------- */
+#village{cursor:pointer}
+#village .vb{cursor:pointer}
+#pet-card{touch-action:none;-webkit-user-select:none;user-select:none;cursor:grab}
+#pet-card.dragging{cursor:grabbing;z-index:7}
+#pet-card .v-pet-flip{transition:transform .14s ease}
+#pet-card.dragging .v-pet-flip{transform-origin:50% 90%}
+#pet-card.dragging .v-pet-flip .pet-art{transform:scale(1.09) translateY(-6%);transition:transform .15s ease}
+#pet-card.dragging .v-pet-flip::before{transform:scale(.72);opacity:.55;transition:transform .15s ease,opacity .15s ease}
+#pet-card.v-land .v-pet-flip .pet-art{animation:vland .55s cubic-bezier(.3,1.6,.5,1)}
+.v-ripple{position:absolute;width:7%;aspect-ratio:2.2/1;border-radius:50%;border:3px solid rgba(255,255,255,.85);box-shadow:0 0 0 2px rgba(90,140,50,.35),inset 0 0 0 2px rgba(90,140,50,.25);transform:translate(-50%,-50%) scale(.3);pointer-events:none;z-index:3;animation:vripple .65s ease-out forwards}
+@keyframes vripple{0%{transform:translate(-50%,-50%) scale(.3);opacity:.95}100%{transform:translate(-50%,-50%) scale(1.25);opacity:0}}
+@keyframes vland{0%{transform:translateY(-6%) scale(1.08,.94)}35%{transform:translateY(0) scale(1.12,.88)}65%{transform:translateY(-3%) scale(.96,1.05)}100%{transform:none}}
+.v-fx{position:absolute;left:50%;top:8%;width:0;height:0;pointer-events:none;z-index:8}
+.v-fx i{position:absolute;left:0;top:0;font-style:normal;font-size:clamp(14px,3.2vw,26px);transform:translate(-50%,0);animation:vfx 1s ease-out forwards}
+@keyframes vfx{0%{opacity:0;transform:translate(-50%,10px) scale(.4)}25%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),-46px) scale(1.15)}}
+#pet-card.rx-hop .v-pet-flip .pet-art{animation:rxhop .8s cubic-bezier(.3,1.4,.5,1)}
+#pet-card.rx-spin .v-pet-flip .pet-art{animation:rxspin .85s ease-in-out}
+#pet-card.rx-dance .v-pet-flip .pet-art{animation:rxdance .9s ease-in-out}
+#pet-card.rx-bounce .v-pet-flip .pet-art{animation:rxbounce .85s ease}
+#pet-card.rx-squish .v-pet-flip .pet-art{animation:rxsquish .85s ease}
+@keyframes rxhop{0%{transform:none}20%{transform:scale(1.08,.9)}45%{transform:translateY(-26%) scale(.95,1.08) rotate(-4deg)}70%{transform:translateY(0) scale(1.08,.9) rotate(3deg)}100%{transform:none}}
+@keyframes rxspin{0%{transform:none}30%{transform:translateY(-10%) rotateY(180deg) scale(1.05)}60%{transform:translateY(-10%) rotateY(360deg) scale(1.05)}80%{transform:rotateY(360deg) scale(1.06,.94)}100%{transform:rotateY(360deg)}}
+@keyframes rxdance{0%{transform:none}15%{transform:translateX(-7%) rotate(-9deg)}35%{transform:translateX(7%) rotate(9deg) translateY(-6%)}55%{transform:translateX(-7%) rotate(-9deg)}75%{transform:translateX(7%) rotate(9deg) translateY(-6%)}100%{transform:none}}
+@keyframes rxbounce{0%{transform:none}15%{transform:translateY(-16%) scale(.97,1.05)}30%{transform:translateY(0) scale(1.08,.9)}45%{transform:translateY(-18%) scale(.97,1.05)}60%{transform:translateY(0) scale(1.08,.9)}80%{transform:translateY(-5%)}100%{transform:none}}
+@keyframes rxsquish{0%{transform:none}20%{transform:scale(1.2,.78)}45%{transform:translateY(-20%) scale(.84,1.2)}65%{transform:translateY(0) scale(1.12,.86)}82%{transform:scale(.96,1.05)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){
+ .v-ripple,.v-fx,.v-fx i,#pet-card.v-land .v-pet-flip .pet-art,#pet-card.rx-hop .v-pet-flip .pet-art,#pet-card.rx-spin .v-pet-flip .pet-art,#pet-card.rx-dance .v-pet-flip .pet-art,#pet-card.rx-bounce .v-pet-flip .pet-art,#pet-card.rx-squish .v-pet-flip .pet-art{animation:none!important}
+ .v-ripple{opacity:0}
+ #pet-card.dragging .v-pet-flip .pet-art{transform:none}
+}
 </style></head><body>
 <div class="top"><a class="ibtn" href="index.html" aria-label="Back to the lessons">🏠</a><h1>Parent guide</h1><button class="ibtn noprint" onclick="window.print()" aria-label="Print">🖨️</button></div>
 <div class="pg">
