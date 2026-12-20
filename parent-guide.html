@@ -471,6 +471,28 @@ html,body{max-width:100%;overflow-x:clip}
 @media (prefers-reduced-motion:reduce){.v-next span,.v-chest,.v-zzz i,.v-pet.walking .v-pet-flip .v-pet-svg,.v-pet.v-jump .v-pet-flip,.v-bubble.v-pop,.vb.v-arrive .vb-art,.v-puff{animation:none!important}.v-zzz i{opacity:.8}}
 .v-cloud{animation:vdrift 22s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.v-cloud{animation:none!important}}
+
+/* === v13: Visual Phase 1 — storybook village art === */
+.village{background:#a9d77a}
+img.v-bg{object-fit:cover;object-position:center}
+.v-cloud{position:absolute;height:auto;pointer-events:none;z-index:1}
+.vb-img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none}
+.vb-art::after{content:"";position:absolute;left:12%;right:12%;bottom:-3%;height:9%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(40,70,20,.38),rgba(40,70,20,0) 70%);z-index:-1}
+.vb-art{isolation:isolate}
+.vb-img{filter:drop-shadow(0 3px 3px rgba(40,60,20,.22))}
+.vb-lbl{background:#fffdf3;border-color:#5a3b1e;box-shadow:0 3px 0 #5a3b1e,0 6px 10px rgba(40,50,20,.18)}
+.v-gate.nextup .vb-lbl{border-color:#c25e00;box-shadow:0 3px 0 #c25e00,0 0 14px #ffe066}
+.vb{z-index:2}.v-pet{z-index:5}.v-next{z-index:6}
+/* bubble beside the pet so it never covers the Adventure Gate label */
+.v-pet .v-bubble{position:absolute;left:92%;bottom:42%;margin:0;white-space:nowrap}
+.v-pet .v-bubble::after{left:-5px;bottom:auto;top:50%;border:0;border-left:3px solid #1b2a49;border-bottom:3px solid #1b2a49;transform:translateY(-50%) rotate(45deg)}
+.v-pet.flip-bub .v-bubble{left:auto;right:92%}
+.v-pet.flip-bub .v-bubble::after{left:auto;right:-5px;border:0;border-right:3px solid #1b2a49;border-top:3px solid #1b2a49;transform:translateY(-50%) rotate(45deg)}
+@media (max-width:600px){
+ .v-pet{width:14%}
+ .v-pet .v-bubble,.v-pet.flip-bub .v-bubble{left:50%;right:auto;bottom:auto;top:94%;transform:translateX(-50%);font-size:10px}
+ .v-pet .v-bubble::after,.v-pet.flip-bub .v-bubble::after{left:50%;right:auto;top:-5px;bottom:auto;border:0;border-left:2px solid #1b2a49;border-top:2px solid #1b2a49;transform:translateX(-50%) rotate(45deg)}
+}
 </style></head><body>
 <div class="top"><a class="ibtn" href="index.html" aria-label="Back to the lessons">🏠</a><h1>Parent guide</h1><button class="ibtn noprint" onclick="window.print()" aria-label="Print">🖨️</button></div>
 <div class="pg">
