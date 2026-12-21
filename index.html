@@ -2264,20 +2264,42 @@ const SYNC={
  load(){
   if(this.loading)return this.loading;
   this.loading=Promise.all([import(SYNC_SDK+"firebase-app.js"),import(SYNC_SDK+"firebase-auth.js"),import(SYNC_SDK+"firebase-database.js")]).then(m=>{
-   const app=m[0].getApps&&m[0].getApps().length?m[0].getApps()[0]:m[0].initializeApp(SYNC_CFG);
-   const auth=m[1].getAuth(app),db=m[2].getDatabase(app);
-   this.fb={A:m[1],D:m[2],auth,db,ref:m[2].ref,get:m[2].get,set:m[2].set};
+   /* SB-22: dedicated named Firebase app 'leina' so this site's auth storage is isolated from any other
+      [DEFAULT] Firebase app on the shared otiosemain.github.io origin. */
+   const app=m[0].getApps().find(a=>a.name==="leina")||m[0].initializeApp(SYNC_CFG,"leina");
+   let auth;
+   try{
+    auth=m[1].initializeAuth(app,{persistence:[m[1].indexedDBLocalPersistence,m[1].browserLocalPersistence],popupRedirectResolver:m[1].browserPopupRedirectResolver});
+   }catch(e){auth=m[1].getAuth(app)}
+   const db=m[2].getDatabase(app);
+   this.fb={A:m[1],D:m[2],app,auth,db,ref:m[2].ref,get:m[2].get,set:m[2].set};
+   /* Never treat an early null as signed out before Firebase has finished restoring a persisted session. */
+   let authReady=false;
+   this.authReady=false;
+   const markOut=()=>{
+    try{localStorage.setItem(SYNC_AUTH_KEY,"0")}catch(e){}
+    if(!this.signingIn&&this.state!=="err")this.setState("out");
+   };
    m[1].onAuthStateChanged(auth,u=>{
     this.user=u;
     if(u){
      try{localStorage.setItem(SYNC_AUTH_KEY,"1")}catch(e){}
      this.setState("busy");
      this.pullAndMerge().then(()=>this.setState("on")).catch(e=>this.setState(navigator.onLine===false?"offline":"err",e));
-    }else{
-     try{localStorage.setItem(SYNC_AUTH_KEY,"0")}catch(e){}
-     if(!this.signingIn&&this.state!=="err")this.setState("out");
+    }else if(authReady){
+     markOut();
     }
+    /* else: restoration still settling -> keep current state and 'leina-phonics-auth' untouched */
    });
+   const ready=(typeof auth.authStateReady==="function")?auth.authStateReady():Promise.resolve();
+   this.readyP=ready.catch(()=>{}).then(()=>{
+    authReady=true;this.authReady=true;
+    if(!auth.currentUser&&!this.user)markOut();
+   });
+   /* Complete a redirect sign-in if one is pending (resolver supplied above). Errors are non-fatal. */
+   if(typeof m[1].getRedirectResult==="function"){
+    try{m[1].getRedirectResult(auth,m[1].browserPopupRedirectResolver).catch(e=>{try{console.warn("[leina-sync] redirect",e&&e.code||e)}catch(_){}})}catch(e){}
+   }
    return this.fb;
   });
   this.loading.catch(()=>{this.loading=null});
