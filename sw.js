@@ -1,7 +1,7 @@
 /* Leina's Phonics Adventure — lightweight service worker.
    HTML/navigation: network-first (updates show immediately). img/*: stale-while-revalidate.
    Only same-origin GET requests are handled; Firebase/Google auth and everything else passes through untouched. */
-const CACHE = "leina-phonics-app-v4";
+const CACHE = "leina-phonics-app-v5";
 self.addEventListener("install", e => { self.skipWaiting(); });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("leina-phonics-app-") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));

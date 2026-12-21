@@ -8,7 +8,17 @@
   "background_color": "#fdf3df",
   "theme_color": "#fdf3df",
   "icons": [
-    {"src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+    {
+      "src": "img/icon-piggy-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "img/icon-piggy-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }
